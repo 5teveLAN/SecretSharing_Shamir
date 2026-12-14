@@ -946,39 +946,41 @@
             <p class="body-text rise">
               沿用前面的兩個 Share：<span class="math">(x<sub>1</sub>, y<sub>1</sub>) = (1, 86)</span>、
               <span class="math">(x<sub>2</sub>, y<sub>2</sub>) = (2, 33)</span>。
-              一次多項式為 <span class="math">f(x) = a<sub>0</sub> + a<sub>1</sub>x</span>，
-              目標是由兩個已知點解出 <span class="math">a<sub>0</sub></span> 和 <span class="math">a<sub>1</sub></span>。
+              代入一次多項式 <span class="math">f(x) = a<sub>0</sub> &oplus; a<sub>1</sub>x</span>，建立聯立方程：
             </p>
 
             <div class="formula rise">
-              <span class="formula__label">代入兩個點，形成增廣矩陣</span>
-              <span class="math">
-                [ 1　1 │ 86 ]<br />
-                [ 1　2 │ 33 ]
+              <span class="formula__label">聯立方程 → 增廣矩陣 [V | y]</span>
+              <span class="math" style="font-size: 0.92em; line-height: 1.7;">
+                f(1) = a<sub>0</sub> &oplus; 1&middot;a<sub>1</sub> = 86<br />
+                f(2) = a<sub>0</sub> &oplus; 2&middot;a<sub>1</sub> = 33<br />
+                ⇒&nbsp; [ 1　1 │ 86 ]<br />
+                　&nbsp; [ 1　2 │ 33 ]
               </span>
             </div>
 
             <div class="card rise">
-              <div class="chip chip--brand">前向消去</div>
+              <div class="chip chip--brand">前向消去列運算</div>
               <p class="card__text" style="margin-top: var(--sp-sm);">
-                第一列第一欄的主元是 1。用第 1 列消去第 2 列第一欄的 1：
-                <span class="math">R<sub>2</sub> ← R<sub>2</sub> ⊕ R<sub>1</sub></span>。
+                第 1 列第 1 欄主元為 <span class="math">1</span>，消去倍率
+                <span class="math">m = 1 / 1 = 1</span>：<br />
+                <span class="math">R<sub>2</sub> &larr; R<sub>2</sub> &oplus; (1 &times; R<sub>1</sub>) = R<sub>2</sub> &oplus; R<sub>1</sub></span>
               </p>
             </div>
           </div>
 
           <div class="stack">
             <div class="formula formula--accent rise">
-              <span class="formula__label">逐欄做 XOR（GF(2<sup>8</sup>) 加法）</span>
-              <span class="math">
-                1 ⊕ 1 = 0<br />
-                2 ⊕ 1 = 3<br />
-                33 ⊕ 86 = 119
+              <span class="formula__label">逐欄做二進位 XOR（GF(2<sup>8</sup>) 加法）</span>
+              <span class="math" style="font-size: 0.88em; line-height: 1.7;">
+                第 1 欄：1 &oplus; 1 = 0<br />
+                第 2 欄：2 &oplus; 1 = (00000010)<sub>2</sub> &oplus; (00000001)<sub>2</sub> = (00000011)<sub>2</sub> = 3<br />
+                常數欄：33 &oplus; 86 = (00100001)<sub>2</sub> &oplus; (01010110)<sub>2</sub> = (01110111)<sub>2</sub> = 119
               </span>
             </div>
 
             <div class="formula rise">
-              <span class="formula__label">消去後的階梯形矩陣</span>
+              <span class="formula__label">消去後的階梯形（上三角）矩陣</span>
               <span class="math">
                 [ 1　1 │ 86 ]<br />
                 [ 0　3 │ 119 ]
@@ -986,73 +988,116 @@
             </div>
 
             <p class="callout callout--quiet rise">
-              在 <span class="math">GF(2<sup>8</sup>)</span> 中，加法就是 XOR，不是一般整數加法。
-              這一步把矩陣化成上三角形，接著從最後一列開始反向求解。
+              在 <span class="math">GF(2<sup>8</sup>)</span> 中，加減法皆為逐位元 XOR（無進位、無借位）。
+              化為上三角後，即可從最後一列開始反向代入求解。
             </p>
           </div>
         </div>
       </section>
 
-      <!-- 10 ─ 高斯消去法：反向代入與驗算 ================================ -->
-      <section class="slide" aria-roledescription="slide" aria-label="高斯消去法：反向代入與驗算">
+      <!-- 10 ─ 高斯消去法：反向代入求解 ================================ -->
+      <section class="slide" aria-roledescription="slide" aria-label="高斯消去法：反向代入求解">
         <header class="slide__head">
           <p class="eyebrow rise">5-9 · 數值演算（二）</p>
-          <h2 class="h2 rise">由最後一列往回解，再代回 Share 驗算</h2>
+          <h2 class="h2 rise">承接上頁消去結果：由最後一列反向代入</h2>
         </header>
 
         <div class="slide__body grid-2">
           <div class="stack">
-            <div class="card card--spot rise">
-              <div class="chip chip--brand">步驟 1 · 解出 a₁</div>
-              <p class="card__text" style="margin-top: var(--sp-sm);">
-                最後一列代表 <span class="math">3a<sub>1</sub> = 119</span>。
-                在有限體中除以 3，等於乘上 3 的乘法反元素
-                <span class="math">3<sup>−1</sup> = 244</span>：
-              </p>
-              <div class="formula rise" style="margin-top: var(--sp-sm);">
-                <span class="math">a<sub>1</sub> = 119 / 3 = 119 × 244 = 45</span>
-              </div>
+            <div class="formula formula--accent rise" style="padding: 16px 24px;">
+              <span class="formula__label">承接前頁消去後的階梯形矩陣</span>
+              <span class="math" style="font-size: 24px; line-height: 1.65;">
+                [ 1　1 │ 86 ] &nbsp;&rArr;&nbsp; a<sub>0</sub> &oplus; a<sub>1</sub> = 86<br />
+                [ 0　3 │ 119 ] &rArr;&nbsp; 3 &times; a<sub>1</sub> = 119
+              </span>
             </div>
 
-            <div class="card rise">
-              <div class="chip chip--dark">步驟 2 · 回代求 a₀</div>
-              <p class="card__text" style="margin-top: var(--sp-sm);">
-                第一列是 <span class="math">a<sub>0</sub> ⊕ a<sub>1</sub> = 86</span>。
-                把剛求得的 <span class="math">a<sub>1</sub> = 45</span> 代入：
+            <div class="card card--spot rise">
+              <div class="chip chip--brand">步驟 1 · 由第 2 列解出 a₁</div>
+              <p class="card__text" style="margin-top: var(--sp-sm); font-size: 17.5px; line-height: 1.7;">
+                兩邊同乘乘法反元素 <span class="math">3<sup>−1</sup></span>。在
+                <span class="math">GF(2<sup>8</sup>)</span>（<code>0x11d</code>）下因
+                <span class="math">3 &times; 244 = 1</span>，故 <span class="math">3<sup>−1</sup> = 244</span>：
               </p>
-              <div class="formula rise" style="margin-top: var(--sp-sm);">
-                <span class="math">a<sub>0</sub> = 86 ⊕ 45 = 123</span>
+              <div class="formula rise" style="margin-top: var(--sp-sm); padding: 14px 20px;">
+                <span class="math" style="font-size: 23px; line-height: 1.65;">
+                  a<sub>1</sub> = 119 / 3 = 119 &times; 244<br />
+                  = EXP[(LOG[119] &minus; LOG[3] + 255) % 255] = <strong>45</strong>
+                </span>
               </div>
             </div>
           </div>
 
           <div class="stack">
-            <div class="formula formula--accent rise">
-              <span class="formula__label">代回兩個點驗算</span>
-              <span class="math">
-                f(1) = 123 ⊕ 45 = 86<br />
-                f(2) = 123 ⊕ (45 × 2) = 123 ⊕ 90 = 33
-              </span>
+            <div class="card rise">
+              <div class="chip chip--dark">步驟 2 · 將 a₁ = 45 代回第 1 列求 a₀</div>
+              <p class="card__text" style="margin-top: var(--sp-sm); font-size: 17.5px; line-height: 1.7;">
+                由第 1 列方程式 <span class="math">a<sub>0</sub> &oplus; (1 &times; a<sub>1</sub>) = 86</span>，
+                在有限體中移項等同 XOR：
+              </p>
+              <div class="formula rise" style="margin-top: var(--sp-sm); padding: 16px 22px;">
+                <span class="math" style="font-size: 24px; line-height: 1.75;">
+                  a<sub>0</sub> = 86 &oplus; a<sub>1</sub> = 86 &oplus; 45<br />
+                  &nbsp;&nbsp;= (01010110)<sub>2</sub> &oplus; (00101101)<sub>2</sub><br />
+                  &nbsp;&nbsp;= (01111011)<sub>2</sub> = <strong>123</strong>
+                </span>
+              </div>
             </div>
 
-            <p class="callout callout--ok rise">
-              兩個計算結果分別還原出 <span class="math">y<sub>1</sub> = 86</span>、
-              <span class="math">y<sub>2</sub> = 33</span>，與收到的 Share 相符；
-              因此秘密常數項是 <strong>123</strong>。
-            </p>
-
-            <p class="callout callout--quiet rise">
-              點數更多時，依序用每個主元消去下方欄位，得到上三角矩陣後再由下而上回代；
-              除法與乘法都在 <span class="math">GF(2<sup>8</sup>)</span> 中完成。
+            <p class="callout callout--ok rise" style="font-size: 17px; line-height: 1.65;">
+              已一次解出整條多項式的全部係數：<br />
+              <strong>f(x) = 123 &oplus; 45x</strong>（常數項秘密 <span class="math">a<sub>0</sub> = 123</span>）
             </p>
           </div>
         </div>
       </section>
 
-      <!-- 11 ─ 總結：三種方法優缺點比較 ===================================== -->
+      <!-- 11 ─ 高斯消去法：代回 Share 驗算與通式 ============================== -->
+      <section class="slide" aria-roledescription="slide" aria-label="高斯消去法：代回 Share 驗算">
+        <header class="slide__head">
+          <p class="eyebrow rise">5-10 · 數值演算（三）</p>
+          <h2 class="h2 rise">代回原本兩個 Share 驗算，並推廣到 k 階</h2>
+        </header>
+
+        <div class="slide__body grid-2">
+          <div class="stack">
+            <div class="formula formula--accent rise" style="padding: 20px 26px;">
+              <span class="formula__label">代回原多項式 f(x) = 123 &oplus; 45x 驗算</span>
+              <span class="math" style="font-size: 23px; line-height: 1.8;">
+                <strong>f(1)</strong> = 123 &oplus; (45 &times; 1) = 123 &oplus; 45<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (01111011)<sub>2</sub> &oplus; (00101101)<sub>2</sub> = (01010110)<sub>2</sub> = <strong>86</strong><br />
+                <strong>45 &times; 2</strong> = (00101101)<sub>2</sub> &laquo; 1 = (01011010)<sub>2</sub> = 90<br />
+                <strong>f(2)</strong> = 123 &oplus; 90<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (01111011)<sub>2</sub> &oplus; (01011010)<sub>2</sub> = (00100001)<sub>2</sub> = <strong>33</strong>
+              </span>
+            </div>
+          </div>
+
+          <div class="stack">
+            <p class="callout callout--ok rise" style="font-size: 17.5px; line-height: 1.75;">
+              <strong>驗算完全相符</strong>：<br />
+              計算出的 <span class="math">f(1) = 86</span>、<span class="math">f(2) = 33</span>
+              與收到的兩份 Share <span class="math">(1, 86)</span>、<span class="math">(2, 33)</span> 完全一致，
+              確認秘密常數項為 <strong>123</strong>。
+            </p>
+
+            <div class="card rise">
+              <div class="chip chip--dark">推廣到一般 (k, n) 門檻</div>
+              <p class="card__text" style="margin-top: var(--sp-sm); font-size: 17px; line-height: 1.75;">
+                當門檻 <span class="math">k</span> 更大時，對下方第 <span class="math">j</span> 列皆以倍率
+                <span class="math">m = V<sub>j,i</sub> / V<sub>i,i</sub></span> 執行列運算
+                <span class="math">R<sub>j</sub> &larr; R<sub>j</sub> &oplus; mR<sub>i</sub></span> 消去，
+                化為上三角矩陣後再由下而上逐列回代即可。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 ─ 總結：三種方法優缺點比較 ===================================== -->
       <section class="slide" aria-roledescription="slide" aria-label="三種方法優缺點比較">
         <header class="slide__head">
-          <p class="eyebrow rise">5-10 · 總結與比較</p>
+          <p class="eyebrow rise">5-11 · 總結與比較</p>
           <h2 class="h2 rise">三種還原方法優缺點總整理</h2>
         </header>
 
@@ -1091,7 +1136,7 @@
     <nav class="hud" aria-label="投影片控制">
       <div class="hud__bar">
         <span class="hud__progress" aria-hidden="true"><i></i></span>
-        <span class="hud__count" aria-live="polite">01 / 12</span>
+        <span class="hud__count" aria-live="polite">01 / 13</span>
         <button class="hud__btn" type="button" data-nav="prev" aria-label="上一頁" title="上一頁（← ↑）">←</button>
         <button class="hud__btn" type="button" data-nav="next" aria-label="下一頁" title="下一頁（→ ↓）">→</button>
         <button class="hud__btn" type="button" data-nav="fullscreen" aria-label="全螢幕" title="全螢幕（F）">
