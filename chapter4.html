@@ -66,7 +66,7 @@
           <h1 class="h1 rise">Galois Field 性質與運算</h1>
           <p class="lede rise">
             承接前章「為何不能直接用整數」：<br />
-            深入 GF(p) 與 GF(2<sup>8</sup>) 的運算機制，搞懂 XOR 加法與查表乘除法。
+            深入 GF(<i>p</i>) 與 GF(2<sup>8</sup>) 的運算機制，搞懂 XOR 加法與查表乘除法。
           </p>
           <div class="cover__meta rise">
             <span class="tag tag--dark">CH. 04</span>
@@ -87,15 +87,15 @@
 
         <div class="slide__body grid-2">
           <div class="card rise">
-            <div class="chip chip--dark">素數體 · GF(p)</div>
+            <div class="chip chip--dark">素數體 · GF(<i>p</i>)</div>
             <h3 class="card__title" style="margin-top: var(--sp-sm);">整數模運算（Modular Arithmetic）</h3>
             <p class="card__text">
-              元素為整數集合 <span class="math">{0, 1, ..., p−1}</span>。<br />
-              所有加、減、乘運算直接計算後 <span class="math">mod p</span>。<br />
-              除法乘上乘法逆元：<span class="math">a / b = a · b<sup>p−2</sup> (mod p)</span>。
+              元素為整數集合 <span class="math">{0, 1, ..., <i>p</i>−1}</span>。<br />
+              所有加、減、乘運算直接計算後 <span class="math"><span class="op">mod</span> <i>p</i></span>。<br />
+              除法乘上乘法逆元：<span class="math"><i>a</i> / <i>b</i> = <i>a</i> · <i>b</i><sup><i>p</i>−2</sup> (<span class="op">mod</span> <i>p</i>)</span>。
             </p>
             <p class="callout callout--quiet" style="margin-top: var(--sp-md);">
-              <strong>缺點</strong>：若用在影像（0~255），取 <span class="math">p=257</span> 會超出 1 Byte，無法直接存成像素。
+              <strong>缺點</strong>：若用在影像（0~255），取 <span class="math"><i>p</i>=257</span> 會超出 1 Byte，無法直接存成像素。
             </p>
           </div>
 
@@ -105,7 +105,7 @@
             <p class="card__text">
               元素看成最高 7 次的多項式，長度恰好 8-bit（0~255）。<br />
               <strong>加減法</strong>：二進位無進位加法，直接等價於 <strong>XOR</strong>。<br />
-              <strong>乘除法</strong>：多項式乘除後模不可約多項式 <span class="math">P(x)</span>。
+              <strong>乘除法</strong>：多項式乘除後模不可約多項式 <span class="math"><i>P</i>(<i>x</i>)</span>。
             </p>
             <p class="callout" style="margin-top: var(--sp-md);">
               <strong>優點</strong>：運算結果嚴格封閉在 <span class="math">[0, 255]</span>，零浪費、不溢位。
@@ -124,13 +124,13 @@
         <div class="slide__body grid-2">
           <div class="stack">
             <p class="body-text rise">
-              在 <span class="math">GF(2<sup>8</sup>)</span> 裡，係數來自 <span class="math">GF(2) = {0, 1}</span>。模 2 的世界中：<br />
+              在 <span class="math"><span class="op">GF</span>(2<sup>8</sup>)</span> 裡，係數來自 <span class="math"><span class="op">GF</span>(2) = {0, 1}</span>。模 2 的世界中：<br />
               <span class="math">1 + 1 = 0</span>，且 <span class="math">0 − 1 = 1</span>。
             </p>
 
             <div class="formula rise">
               <span class="formula__label">核心性質</span>
-              <span class="math">a + b = a − b = a ⊕ b</span>
+              <span class="math"><i>a</i> + <i>b</i> = <i>a</i> − <i>b</i> = <i>a</i> ⊕ <i>b</i></span>
             </div>
 
             <p class="callout rise">
@@ -151,7 +151,7 @@ sub(a, b) { return a ^ b; }</code></pre>
             </p>
             <ul class="chips rise" style="margin-top: var(--sp-md);">
               <li class="chip">無進位（Carry-less）</li>
-              <li class="chip">自反性：a ⊕ a = 0</li>
+              <li class="chip">自反性：<i>a</i> ⊕ <i>a</i> = 0</li>
               <li class="chip chip--brand">CPU 單週期完成</li>
             </ul>
           </div>
@@ -173,20 +173,20 @@ sub(a, b) { return a ^ b; }</code></pre>
 
             <div class="formula rise">
               <span class="formula__label">本原多項式</span>
-              <span class="math">P(x) = x<sup>8</sup> + x<sup>4</sup> + x<sup>3</sup> + x<sup>2</sup> + 1</span>
+              <span class="math"><i>P</i>(<i>x</i>) = <i>x</i><sup>8</sup> + <i>x</i><sup>4</sup> + <i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> + 1</span>
             </div>
 
             <p class="body-text rise">
-              其二進位表示為 <span class="math">1 0001 1101<sub>2</sub></span>，即十六進制的 <strong>0x11d</strong>（第 8 bit 溢出時拿來 XOR 消除）。
+              其二進位表示為 <span class="math">1 0001 1101<sub>2</sub></span>，即十六進制的 <strong><code>0x11d</code></strong>（第 8 bit 溢出時拿來 XOR 消除）。
             </p>
           </div>
 
           <div class="card card--spot rise">
             <h3 class="card__title">為什麼除法能進行？</h3>
             <p class="card__text">
-              因為 <span class="math">P(x)</span> 是不可約多項式，<span class="math">GF(2<sup>8</sup>)</span> 形成一個<strong>體（Field）</strong>：<br /><br />
-              • 除了 0 以外，<strong>每個非零元素都存在唯一的乘法逆元 a<sup>−1</sup></strong>。<br />
-              • 除法定義為乘以其逆元：<span class="math">a / b = a · b<sup>−1</sup></span>。<br />
+              因為 <span class="math"><i>P</i>(<i>x</i>)</span> 是不可約多項式，<span class="math"><span class="op">GF</span>(2<sup>8</sup>)</span> 形成一個<strong>體（Field）</strong>：<br /><br />
+              • 除了 0 以外，<strong>每個非零元素都存在唯一的乘法逆元 <i>a</i><sup>−1</sup></strong>。<br />
+              • 除法定義為乘以其逆元：<span class="math"><i>a</i> / <i>b</i> = <i>a</i> · <i>b</i><sup>−1</sup></span>。<br />
               • 這保證了後續解聯立方程、拉格朗日插值一定解得出唯一解！
             </p>
           </div>
@@ -203,12 +203,12 @@ sub(a, b) { return a ^ b; }</code></pre>
         <div class="slide__body grid-2">
           <div class="stack">
             <p class="body-text rise">
-              選定生成元 <span class="math">α = 2 (x)</span>，將非零元素轉為對數。<br />
+              選定生成元 <span class="math"><i>α</i> = 2 (<i>x</i>)</span>，將非零元素轉為對數。<br />
               <strong>乘法轉加法，除法轉減法</strong>：
             </p>
             <div class="formula rise">
               <span class="formula__label">查表定理</span>
-              <span class="math">a · b = α<sup>log<sub>α</sub>(a) + log<sub>α</sub>(b)</sup></span>
+              <span class="math"><i>a</i> · <i>b</i> = <i>α</i><sup><span class="op">log</span><sub><i>α</i></sub>(<i>a</i>) + <span class="op">log</span><sub><i>α</i></sub>(<i>b</i>)</sup></span>
             </div>
             <pre class="rise" style="background: var(--code-bg); padding: var(--sp-md); border-radius: var(--rad); font-family: var(--font-mono); font-size: var(--fs-code);"><code>mul(a, b) {
   if (a === 0 || b === 0) return 0;
@@ -253,18 +253,18 @@ for (let i = 0; i < 255; i++) {
             <div class="flow-container">
               <div class="flow-branches">
                 <div class="flow-branch">
-                  <span class="flow-node">a</span>
+                  <span class="flow-node"><i>a</i></span>
                   <span class="flow-arrow">→</span>
                   <span class="flow-node flow-node--accent">查 LOG 表</span>
                   <span class="flow-arrow">→</span>
-                  <span class="flow-node">log(a)</span>
+                  <span class="flow-node">log(<i>a</i>)</span>
                 </div>
                 <div class="flow-branch">
-                  <span class="flow-node">b</span>
+                  <span class="flow-node"><i>b</i></span>
                   <span class="flow-arrow">→</span>
                   <span class="flow-node flow-node--accent">查 LOG 表</span>
                   <span class="flow-arrow">→</span>
-                  <span class="flow-node">log(b)</span>
+                  <span class="flow-node">log(<i>b</i>)</span>
                 </div>
               </div>
               <svg class="flow-merge-svg" width="36" height="58" viewBox="0 0 36 58" fill="none" aria-hidden="true">

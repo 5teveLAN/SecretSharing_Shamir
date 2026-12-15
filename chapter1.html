@@ -16,7 +16,7 @@
           <p class="eyebrow rise">機密分享 · 期末報告</p>
           <h1 class="h1 rise">Shamir 多項式的原理</h1>
           <p class="lede rise">
-            從一次函數的直覺出發，理解 (r, n) 門檻式機密分享：<br />
+            從一次函數的直覺出發，理解 (<i>r</i>, <i>n</i>) 門檻式機密分享：<br />
             為什麼「點」的數量，就是解密的門檻。
           </p>
           <div class="cover__meta rise">
@@ -57,7 +57,7 @@
                 <span class="math math--xl"><i>y</i> = <i>ax</i> + <i>b</i></span>
               </div>
               <div class="formula story__card story__card--b">
-                <span class="formula__label">代入 a = 3、b = 4</span>
+                <span class="formula__label">代入 <i>a</i> = 3、<i>b</i> = 4</span>
                 <span class="math math--xl"><i>y</i> = <b class="story__coef">3</b><i>x</i> + <b class="story__coef">4</b></span>
               </div>
             </div>
@@ -71,7 +71,7 @@
 
         <noscript>
           <p class="slide__body small muted">
-            逐格播放需要 JavaScript。靜態內容：<span class="math math--sm">y = 3x + 4</span> 上的
+            逐格播放需要 JavaScript。靜態內容：<span class="math math--sm"><i>y</i> = 3<i>x</i> + 4</span> 上的
             <span class="math math--sm">(1, 7)</span> 與 <span class="math math--sm">(2, 10)</span> 唯一決定這條直線。
           </p>
         </noscript>
@@ -580,9 +580,12 @@
               });
               var nameX = el("text", { x: px(DX) + 8, y: py(0) + 5, class: "story__axisname" });
               nameX.textContent = "x";
+              nameX.setAttribute("font-style", "italic");
               axis.appendChild(nameX);
               var nameY = el("text", { x: px(0) - 2, y: py(DY) - 10, class: "story__axisname" });
               nameY.textContent = "y";
+              nameY.setAttribute("font-style", "italic");
+              axis.appendChild(nameY);
               axis.appendChild(nameY);
               plot.appendChild(axis);
 
@@ -668,6 +671,7 @@
               // 6. 截距註記（第 2 步起出現；第 4、5 步跟著線一起淡掉）
               var note = el("text", { x: px(0.15), y: py(f(0)) + 26, class: "story__note" });
               note.textContent = "截距 b = " + STORY.intercept;
+              note.setAttribute("font-style", "italic");
               plot.appendChild(note);
 
               // 7. 第 6 步才出現的另一個符合點（第二個點）
@@ -722,11 +726,11 @@
 
             <p class="callout rise">
               需要其中 <strong>三個點</strong>，才能解出原本的多項式
-              <span class="math">y = 2x<sup>2</sup> + 3x + 4</span>。
+              <span class="math"><i>y</i> = 2<i>x</i><sup>2</sup> + 3<i>x</i> + 4</span>。
             </p>
 
             <p class="small muted rise">
-              → 一般化：<span class="math math--sm">r − 1</span> 次多項式，就需要 <span class="math math--sm">r</span> 個點。
+              → 一般化：<span class="math math--sm"><i>r</i> − 1</span> 次多項式，就需要 <span class="math math--sm"><i>r</i></span> 個點。
             </p>
           </div>
 
@@ -751,7 +755,7 @@
 
         <div class="slide__body stack">
           <div class="formula formula--hero rise">
-            <span class="formula__label">r − 1 次多項式</span>
+            <span class="formula__label"><i>r</i> − 1 次多項式</span>
             <span class="math math--xl">
               <i>f</i>(<i>x</i>) =
               <span class="term-secret"><i>a</i><sub>0</sub></span>
@@ -764,13 +768,13 @@
 
           <div class="grid-2 grid-2--even">
             <p class="callout callout--secret rise">
-              <strong>常數項 <span class="math">a<sub>0</sub></span> 就是機密本身</strong><br />
-              要分享的資料（一個數字）直接放進 <span class="math">a<sub>0</sub></span>，其餘位置不留痕跡。
+              <strong>常數項 <span class="math"><i>a</i><sub>0</sub></span> 就是機密本身</strong><br />
+              要分享的資料（一個數字）直接放進 <span class="math"><i>a</i><sub>0</sub></span>，其餘位置不留痕跡。
             </p>
 
             <p class="callout rise">
               <strong>其他係數全部隨機</strong><br />
-              少於 <span class="math">r</span> 個點時，每個可能的 Secret 都一樣有可能 ——
+              少於 <span class="math"><i>r</i></span> 個點時，每個可能的 Secret 都一樣有可能 ——
               這就是「看不出來」的來源。
             </p>
           </div>
@@ -793,23 +797,23 @@
             <li class="step rise">
               <span class="step__num">1</span>
               <span class="step__body">
-                <span class="step__title">造一條最高次為 r−1 的多項式</span>
+                <span class="step__title">造一條最高次為 <i>r</i>−1 的多項式</span>
                 係數打亂，Secret（一個數字）放在常數項。
               </span>
             </li>
             <li class="step rise">
               <span class="step__num">2</span>
               <span class="step__body">
-                <span class="step__title">取 n 個點，分給其他人</span>
+                <span class="step__title">取 <i>n</i> 個點，分給其他人</span>
                 每個點就是一份 Share，單獨看只是一組毫無意義的座標。
               </span>
             </li>
             <li class="step rise">
               <span class="step__num">3</span>
               <span class="step__body">
-                <span class="step__title">任 r 個人才能解出多項式</span>
-                湊到 r 個點就能還原整條多項式，包含藏在
-                <span class="math">a<sub>0</sub></span> 的 Secret。
+                <span class="step__title">任 <i>r</i> 個人才能解出多項式</span>
+                湊到 <i>r</i> 個點就能還原整條多項式，包含藏在
+                <span class="math"><i>a</i><sub>0</sub></span> 的 Secret。
               </span>
             </li>
           </ol>
@@ -825,8 +829,8 @@
               <path class="axis" d="M372 244l8 6-8 6" />
               <path class="axis" d="M40 264V22" />
               <path class="axis" d="M34 30l6-8 6 8" />
-              <text x="386" y="262">x</text>
-              <text x="22" y="26">y</text>
+              <text x="386" y="262"><tspan font-style="italic">x</tspan></text>
+              <text x="22" y="26"><tspan font-style="italic">y</tspan></text>
 
               <path
                 class="curve"
@@ -842,14 +846,14 @@
               <circle class="dot--ring" cx="220" cy="160.1" r="12" />
               <circle class="dot--ring" cx="340" cy="49.9" r="12" />
 
-              <text x="93" y="274">x<tspan baseline-shift="sub" font-size="10">1</tspan></text>
-              <text x="153" y="274">x<tspan baseline-shift="sub" font-size="10">2</tspan></text>
-              <text x="213" y="274">x<tspan baseline-shift="sub" font-size="10">3</tspan></text>
-              <text x="273" y="274">x<tspan baseline-shift="sub" font-size="10">4</tspan></text>
-              <text x="333" y="274">x<tspan baseline-shift="sub" font-size="10">5</tspan></text>
+              <text x="93" y="274"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="10">1</tspan></text>
+              <text x="153" y="274"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="10">2</tspan></text>
+              <text x="213" y="274"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="10">3</tspan></text>
+              <text x="273" y="274"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="10">4</tspan></text>
+              <text x="333" y="274"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="10">5</tspan></text>
             </svg>
             <ul class="legend">
-              <li><span class="legend__dot"></span>已取得的 Share（r = 3）</li>
+              <li><span class="legend__dot"></span>已取得的 Share（<i>r</i> = 3）</li>
               <li><span class="legend__dot legend__dot--off"></span>未取得</li>
             </ul>
             <figcaption>示意圖：任取 3 個點，都能還原同一條曲線</figcaption>
@@ -883,7 +887,7 @@
               <h3 class="card__title">如何解出多項式？</h3>
               <p class="card__text">
                 拉格朗日插值、行列式（克拉瑪公式）、高斯消去法，三條路都能取回
-                <span class="math math--sm">a<sub>0</sub></span>。
+                <span class="math math--sm"><i>a</i><sub>0</sub></span>。
               </p>
             </article>
 
@@ -892,14 +896,14 @@
               <h3 class="card__title">如何把圖片藏起來？</h3>
               <p class="card__text">
                 把 R、G、B 彩度當成 Secret，在
-                <span class="math math--sm">GF(2<sup>8</sup>)</span> 裡逐像素拆分與還原。
+                <span class="math math--sm"><span class="op">GF</span>(2<sup>8</sup>)</span> 裡逐像素拆分與還原。
               </p>
             </article>
           </div>
 
           <p class="callout callout--quiet rise">
             <strong>下一章</strong>：先用例子說明「只用普通整數」會壞在哪裡，再走進
-            <span class="math">GF(p)</span> 與 <span class="math">GF(2<sup>8</sup>)</span> 的運算。
+            <span class="math"><span class="op">GF</span>(<i>p</i>)</span> 與 <span class="math"><span class="op">GF</span>(2<sup>8</sup>)</span> 的運算。
           </p>
         </div>
       </section>

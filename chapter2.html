@@ -17,8 +17,8 @@
           <h1 class="h1 rise">Shamir 多項式的嚴謹定義</h1>
           <p class="lede rise">
             把「點與多項式」的直覺寫成公式：<br />
-            Secret 放 <span class="math">a<sub>0</sub></span>、其餘係數在 Galois Field 裡隨機，
-            湊滿 <span class="math">r</span> 個點才解得開。
+            Secret 放 <span class="math"><i>a</i><sub>0</sub></span>、其餘係數在 Galois Field 裡隨機，
+            湊滿 <span class="math"><i>r</i></span> 個點才解得開。
           </p>
           <div class="cover__meta rise">
             <span class="tag tag--dark">CH. 02</span>
@@ -36,14 +36,14 @@
           <p class="eyebrow rise">2-1 · 定義</p>
           <h2 class="h2 rise">整條多項式，都住在 GF(p) 裡</h2>
           <p class="lede rise">
-            令 <span class="math">K = GF(p)</span>，即集合 <span class="math">{0, 1, …, p−1}</span>；
-            加減乘除一律在 <span class="math">K</span> 內完成，結果不會跑出集合外。
+            令 <span class="math"><i>K</i> = <span class="op">GF</span>(<i>p</i>)</span>，即集合 <span class="math">{0, 1, …, <i>p</i>−1}</span>；
+            加減乘除一律在 <span class="math"><i>K</i></span> 內完成，結果不會跑出集合外。
           </p>
         </header>
 
         <div class="slide__body stack">
           <div class="formula formula--hero rise">
-            <span class="formula__label">r − 1 次多項式</span>
+            <span class="formula__label"><i>r</i> − 1 次多項式</span>
             <span class="math math--xl">
               <i>f</i>(<i>x</i>) =
               <span class="term-secret"><i>a</i><sub>0</sub></span>
@@ -51,7 +51,7 @@
               + <i>a</i><sub>2</sub><i>x</i><sup>2</sup>
               + ⋯ +
               <i>a</i><sub><i>r</i>−1</sub><i>x</i><sup><i>r</i>−1</sup>
-              <span class="formula__label">(mod <i>p</i>)</span>
+              <span class="formula__label">(<span class="op">mod</span> <i>p</i>)</span>
             </span>
           </div>
 
@@ -59,10 +59,10 @@
             <article class="card rise">
               <p class="card__index">01 · 常數項</p>
               <h3 class="card__title">
-                <span class="math"><i>a</i><sub>0</sub></span> = 機密 <span class="math">D</span>
+                <span class="math"><i>a</i><sub>0</sub></span> = 機密 <span class="math"><i>D</i></span>
               </h3>
               <p class="card__text">
-                欲分享的機密直接放常數項：<span class="math"><i>D</i> ∈ K</span>。
+                欲分享的機密直接放常數項：<span class="math"><i>D</i> ∈ <i>K</i></span>。
                 還原多項式時要求的就是 <span class="math"><i>f</i>(0)</span>。
               </p>
             </article>
@@ -72,7 +72,7 @@
               <h3 class="card__title">亂數產生</h3>
               <p class="card__text">
                 <span class="math"><i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>, …,
-                <i>a</i><sub><i>r</i>−2</sub> ∈ K</span> 均可為 0；
+                <i>a</i><sub><i>r</i>−2</sub> ∈ <i>K</i></span> 均可為 0；
                 「每個可能的 Secret 都一樣可能」就是這裡來的。
               </p>
             </article>
@@ -80,19 +80,19 @@
             <article class="card rise">
               <p class="card__index">03 · 最高次項</p>
               <h3 class="card__title">
-                <span class="math"><i>a</i><sub><i>r</i>−1</sub> ∈ K − {0}</span>
+                <span class="math"><i>a</i><sub><i>r</i>−1</sub> ∈ <i>K</i> − {0}</span>
               </h3>
               <p class="card__text">
                 最高次係數不能是 0，否則次數掉下來、門檻就不到
-                <span class="math">r</span> 了。
+                <span class="math"><i>r</i></span> 了。
               </p>
             </article>
           </div>
 
           <p class="callout callout--quiet rise">
-            <strong>為什麼是 <span class="math">r − 1</span> 次？</strong>
-            <span class="math">r − 1</span> 次多項式有 <span class="math">r</span> 個未知係數，
-            需要 <span class="math">r</span> 個點才能唯一解出 —— 這就是 (r, n) 的門檻。
+            <strong>為什麼是 <span class="math"><i>r</i> − 1</span> 次？</strong>
+            <span class="math"><i>r</i> − 1</span> 次多項式有 <span class="math"><i>r</i></span> 個未知係數，
+            需要 <span class="math"><i>r</i></span> 個點才能唯一解出 —— 這就是 (<i>r</i>, <i>n</i>) 的門檻。
           </p>
         </div>
       </section>
@@ -107,7 +107,7 @@
         <div class="slide__body grid-2">
           <div class="stack">
             <table class="coef">
-              <caption class="coef__cap">係數的取值範圍（以 r = 3 為例）</caption>
+              <caption class="coef__cap">係數的取值範圍（以 <i>r</i> = 3 為例）</caption>
               <thead class="coef__head">
                 <tr>
                   <th class="coef__th" scope="col">係數</th>
@@ -120,8 +120,8 @@
                   <td class="coef__td coef__td--name coef__td--sec">
                     <span class="math"><i>a</i><sub>0</sub></span>
                   </td>
-                  <td class="coef__td coef__td--sec">機密 <span class="math">D</span></td>
-                  <td class="coef__td coef__td--sec">可以（D 本身可能是 0）</td>
+                  <td class="coef__td coef__td--sec">機密 <span class="math"><i>D</i></span></td>
+                  <td class="coef__td coef__td--sec">可以（<i>D</i> 本身可能是 0）</td>
                 </tr>
                 <tr>
                   <td class="coef__td coef__td--name"><span class="math"><i>a</i><sub>1</sub></span></td>
@@ -132,23 +132,23 @@
                   <td class="coef__td coef__td--name coef__td--last">
                     <span class="math"><i>a</i><sub>2</sub></span>
                   </td>
-                  <td class="coef__td coef__td--last">最高次（r − 1 = 2）</td>
-                  <td class="coef__td coef__td--last"><span class="coef__no">不行</span> · ∈ K − {0}</td>
+                  <td class="coef__td coef__td--last">最高次（<i>r</i> − 1 = 2）</td>
+                  <td class="coef__td coef__td--last"><span class="coef__no">不行</span> · ∈ <i>K</i> − {0}</td>
                 </tr>
               </tbody>
             </table>
 
             <p class="callout callout--secret rise">
               <strong>論文有個筆誤</strong><br />
-              Shamir 的原始論文寫「<span class="math"><i>a</i><sub>n</sub> ≠ 0</span>」，
-              但最高次是 <span class="math">r − 1</span>，所以應該是
-              <span class="math"><i>a</i><sub>r−1</sub> ≠ 0</span>。
+              Shamir 的原始論文寫「<span class="math"><i>a</i><sub><i>n</i></sub> ≠ 0</span>」，
+              但最高次是 <span class="math"><i>r</i> − 1</span>，所以應該是
+              <span class="math"><i>a</i><sub><i>r</i>−1</sub> ≠ 0</span>。
             </p>
 
             <ul class="chips rise">
-              <li class="chip chip--brand">r = 門檻（要幾個點）</li>
-              <li class="chip">n = 張數（發幾份）</li>
-              <li class="chip">1 ≤ r ≤ n ≤ p − 1</li>
+              <li class="chip chip--brand"><i>r</i> = 門檻（要幾個點）</li>
+              <li class="chip"><i>n</i> = 張數（發幾份）</li>
+              <li class="chip">1 ≤ <i>r</i> ≤ <i>n</i> ≤ <i>p</i> − 1</li>
             </ul>
           </div>
 
@@ -166,8 +166,8 @@
               <path class="axis" d="M364 244l8 6-8 6" />
               <path class="axis" d="M60 264V26" />
               <path class="axis" d="M54 34l6-8 6 8" />
-              <text class="coef-fig__tick" x="378" y="262">x</text>
-              <text class="coef-fig__tick" x="42" y="30">y</text>
+              <text class="coef-fig__tick" x="378" y="262" font-style="italic">x</text>
+              <text class="coef-fig__tick" x="42" y="30" font-style="italic">y</text>
               <text class="coef-fig__tick" x="52" y="270" text-anchor="end">0</text>
 
               <!-- 曲線：經過這 r 個點的 r − 1 次多項式（示意） -->
@@ -175,7 +175,7 @@
 
               <!-- 前 r = 3 個點：取得任 r 個就能還原 -->
               <rect class="coef-fig__box" x="68" y="138" width="156" height="104" rx="12" />
-              <text class="coef-fig__note" x="68" y="128">取 r = 3 個點</text>
+              <text class="coef-fig__note" x="68" y="128"><tspan font-style="italic">r</tspan> = 3 個點</text>
 
               <circle class="dot dot--on" cx="86" cy="224" r="7" />
               <circle class="dot dot--on" cx="146" cy="190" r="7" />
@@ -191,7 +191,7 @@
 
               <!-- x = 0（y 軸）上的點就是 f(0) = a0 = 機密 D -->
               <circle class="coef-fig__secret" cx="60" cy="214" r="6.5" />
-              <text class="coef-fig__secretlabel" x="70" y="50" text-anchor="start">機密 f(0) = a₀ = D（在 x = 0 上）</text>
+              <text class="coef-fig__secretlabel" x="70" y="50" text-anchor="start">機密 <tspan font-style="italic">f</tspan>(0) = <tspan font-style="italic">a</tspan>₀ = <tspan font-style="italic">D</tspan>（在 <tspan font-style="italic">x</tspan> = 0 上）</text>
             </svg>
             <ul class="legend">
               <li><span class="legend__dot"></span>取到的 r 個點</li>
@@ -319,28 +319,28 @@
           <h2 class="h2 rise">小到可以手算的 (3, 5) 分享</h2>
           <p class="lede rise">
             Secret = <span class="math">123</span>，先在普通整數上示範；實作時改用
-            <span class="math">GF(2<sup>8</sup>)</span>（第 4 章），避免數值膨脹。
+            <span class="math"><span class="op">GF</span>(2<sup>8</sup>)</span>（第 4 章），避免數值膨脹。
           </p>
         </header>
 
         <div class="slide__body stack">
           <div class="formula rise">
-            <span class="formula__label">r = 3、n = 5</span>
+            <span class="formula__label"><i>r</i> = 3、<i>n</i> = 5</span>
             <span class="math">
               <i>f</i>(<i>x</i>) =
               <span class="term-secret">123</span> + 99<i>x</i> + 202<i>x</i><sup>2</sup>
             </span>
-            <span class="formula__label">a<sub>1</sub>、a<sub>2</sub> 是亂數</span>
+            <span class="formula__label"><i>a</i><sub>1</sub>、<i>a</i><sub>2</sub> 是亂數</span>
           </div>
 
           <div class="grid-2 grid-2--even">
             <div class="stack stack--tight">
-              <p class="small muted">代入 x = 1 … 5，得到 5 張 share：</p>
+              <p class="small muted">代入 <i>x</i> = 1 … 5，得到 5 張 share：</p>
               <table class="coef">
                 <thead class="coef__head">
                   <tr>
-                    <th class="coef__th" scope="col">x</th>
-                    <th class="coef__th" scope="col">f(x)</th>
+                    <th class="coef__th" scope="col"><i>x</i></th>
+                    <th class="coef__th" scope="col"><i>f</i>(<i>x</i>)</th>
                     <th class="coef__th" scope="col">Share</th>
                   </tr>
                 </thead>
@@ -361,16 +361,16 @@
             <div class="stack">
               <p class="callout callout--ok rise">
                 <strong>拿任意 3 張回來</strong><br />
-                3 個點 → 解 3 個未知數 → 得到 <span class="math">f</span> →
+                3 個點 → 解 3 個未知數 → 得到 <span class="math"><i>f</i></span> →
                 <span class="math"><i>f</i>(0) = 123</span>。
               </p>
               <p class="callout callout--secret rise">
                 <strong>只拿 2 張：無限多條線</strong><br />
                 兩個點只定出一條直線（1 次），原題是 2 次 →
-                還有 <span class="math">p</span> 種可能的 <span class="math">a<sub>0</sub></span>，猜不出來。
+                還有 <span class="math"><i>p</i></span> 種可能的 <span class="math"><i>a</i><sub>0</sub></span>，猜不出來。
               </p>
               <p class="small muted rise">
-                注意最大的 <span class="math math--sm">f(x) = 5,668</span>：還沒取模就已是 Secret 的
+                注意最大的 <span class="math math--sm"><i>f</i>(<i>x</i>) = 5,668</span>：還沒取模就已是 Secret 的
                 46 倍 —— 這就是第 3 章要接手的問題。
               </p>
 
@@ -465,9 +465,9 @@
               <p class="card__index">01</p>
               <h3 class="card__title">係數的角色固定</h3>
               <p class="card__text">
-                <span class="math math--sm">a<sub>0</sub></span> 放機密、
-                <span class="math math--sm">a<sub>1</sub> … a<sub>r−2</sub></span> 亂數、
-                <span class="math math--sm">a<sub>r−1</sub> ≠ 0</span> 保住次數。
+                <span class="math math--sm"><i>a</i><sub>0</sub></span> 放機密、
+                <span class="math math--sm"><i>a</i><sub>1</sub> … <i>a</i><sub><i>r</i>−2</sub></span> 亂數、
+                <span class="math math--sm"><i>a</i><sub><i>r</i>−1</sub> ≠ 0</span> 保住次數。
               </p>
             </article>
 
@@ -483,8 +483,8 @@
               <p class="card__index">03</p>
               <h3 class="card__title">運算要在有限體裡</h3>
               <p class="card__text">
-                式子裡寫了 <span class="math math--sm">(mod p)</span>：係數與加減乘除都要留在
-                <span class="math math--sm">K</span> 內。
+                式子裡寫了 <span class="math math--sm">(<span class="op">mod</span> <i>p</i>)</span>：係數與加減乘除都要留在
+                <span class="math math--sm"><i>K</i></span> 內。
               </p>
             </article>
           </div>

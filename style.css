@@ -360,7 +360,10 @@ strong {
   background: linear-gradient(transparent 60%, #ffe2b0 60%);
 }
 
-/* 數學式：襯線體＋斜體變數，不需要任何外部套件 */
+/* 數學式：襯線體＋斜體變數，不需要任何外部套件
+   變數（a、x、y、f、r、p、K …）一律包 <i>，才會是斜體；
+   函式名／鍵字（mod、det、exp、log …）包 <span class="op">，保持正體。
+   規則只認 class，不加在 i 上：.op 與 i 同一個元素時 .op 要贏（寫在後面）。 */
 .math {
   font-family: var(--font-serif);
   font-size: 26px;
@@ -373,6 +376,13 @@ strong {
 .math var {
   font-style: italic;
   font-family: var(--font-serif);
+}
+
+/* 正體：函式名、運算名、關鍵字（mod、det、exp、log、O …） */
+.math .op,
+.math .op i {
+  font-style: normal;
+  letter-spacing: 0.02em;
 }
 
 .math sub,

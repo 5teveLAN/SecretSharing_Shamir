@@ -134,7 +134,7 @@
               <p class="card__index">C · 影像與介面層 · 妡</p>
               <h3 class="card__title"><span class="math math--sm">ui.js</span> UI ＋ 影像處理</h3>
               <ul class="a2m__list">
-                <li>上傳圖片、設定 <span class="math">(k, n)</span></li>
+                <li>上傳圖片、設定 <span class="math">(<i>k</i>, <i>n</i>)</span></li>
                 <li>Canvas 讀像素、寫像素</li>
                 <li>逐像素、逐通道呼叫 B</li>
                 <li>下載分享圖、顯示原圖</li>
@@ -144,9 +144,9 @@
             </article>
 
             <div class="a2m__link rise">
-              <p class="a2m__msg">像素<br /><span class="math">[R,G,B]</span> ＋ <span class="math">(k,n)</span></p>
+              <p class="a2m__msg">像素<br /><span class="math">[<i>R</i>,<i>G</i>,<i>B</i>]</span> ＋ <span class="math">(<i>k</i>,<i>n</i>)</span></p>
               <svg viewBox="0 0 64 24" aria-hidden="true"><path d="M28 5 L42 12 L28 19" /><path d="M36 5 L50 12 L36 19" /></svg>
-              <p class="a2m__msg a2m__msg--back">n 個 share 像素</p>
+              <p class="a2m__msg a2m__msg--back"><i>n</i> 個 share 像素</p>
               <svg viewBox="0 0 64 24" aria-hidden="true" class="a2m__svg--back"><path d="M36 5 L22 12 L36 19" /><path d="M28 5 L14 12 L28 19" /></svg>
             </div>
 
@@ -154,16 +154,16 @@
               <p class="card__index">B · 核心演算法層 · 蕭</p>
               <h3 class="card__title"><span class="math math--sm">shamir.js</span> Shamir 核心</h3>
               <dl class="a2m__sub">
-                <div><dt>makePolynomial</dt><dd>建 k−1 次多項式，亂數係數 a<sub>1</sub>…a<sub>k-1</sub></dd></div>
-                <div><dt>evalPolynomial</dt><dd>Horner 求 f(1)…f(n)</dd></div>
-                <div><dt>插值求 <span class="math">a<sub>0</sub></span><span class="a2m__file">Lagrange.js</span></dt><dd><span class="math">lagrangeInterpolateAtZero(points, k)</span></dd></div>
+                <div><dt>makePolynomial</dt><dd>建 <i>k</i>−1 次多項式，亂數係數 <i>a</i><sub>1</sub>…<i>a</i><sub><i>k</i>−1</sub></dd></div>
+                <div><dt>evalPolynomial</dt><dd>Horner 求 <i>f</i>(1)…<i>f</i>(<i>n</i>)</dd></div>
+                <div><dt>插值求 <span class="math"><i>a</i><sub>0</sub></span><span class="a2m__file">Lagrange.js</span></dt><dd><span class="math">lagrangeInterpolateAtZero(points, k)</span></dd></div>
               </dl>
               <p class="a2m__fn">generateShares / reconstructPixel</p>
               <p class="a2m__note">只碰 0–255，不碰 Canvas</p>
             </article>
 
             <div class="a2m__link rise">
-              <p class="a2m__msg">運算種類<br />＋ <span class="math">a, b</span></p>
+              <p class="a2m__msg">運算種類<br />＋ <span class="math"><i>a</i>, <i>b</i></span></p>
               <svg viewBox="0 0 64 24" aria-hidden="true"><path d="M28 5 L42 12 L28 19" /><path d="M36 5 L50 12 L36 19" /></svg>
               <p class="a2m__msg a2m__msg--back">0–255 的結果</p>
               <svg viewBox="0 0 64 24" aria-hidden="true" class="a2m__svg--back"><path d="M36 5 L22 12 L36 19" /><path d="M28 5 L14 12 L28 19" /></svg>
@@ -429,12 +429,12 @@
               <li>
                 <b>參數 1</b>
                 <span class="math">points: {x:number, y:number}[]</span> ——
-                <span class="math">x</span> 是 share 編號 <span class="math">1…n</span>、
-                <span class="math">y</span> 是該張的像素值；<strong>至少 k 個</strong>。
+                <span class="math"><i>x</i></span> 是 share 編號 <span class="math">1…<i>n</i></span>、
+                <span class="math"><i>y</i></span> 是該張的像素值；<strong>至少 <i>k</i> 個</strong>。
               </li>
               <li>
                 <b>參數 2</b>
-                <span class="math">k: number</span> —— 門檻值（規格裡的 r）。
+                <span class="math"><i>k</i>: <span class="op">number</span></span> —— 門檻值（規格裡的 <i>r</i>）。
               </li>
               <li>
                 <b>回傳</b>
@@ -458,8 +458,8 @@ reconstructPixel(points, k);   <span class="ok">// → 0–255</span></pre>
 
             <p class="callout callout--quiet rise">
               <strong>介面沒寫到的，就是還沒決定</strong>：張數不足
-              （<span class="math">points.length &lt; k</span>）、
-              <span class="math">x</span> 重複、值超出 <span class="math">0–255</span>，
+              （<span class="math">points.length &lt; <i>k</i></span>）、
+              <span class="math"><i>x</i></span> 重複、值超出 <span class="math">0–255</span>，
               都要先講好是 throw 還是回 <span class="math">NaN</span> —— 我們選 throw。
             </p>
           </div>

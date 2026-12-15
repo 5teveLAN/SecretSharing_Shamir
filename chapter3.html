@@ -35,21 +35,21 @@
           <p class="eyebrow rise">3-1 · 問題一</p>
           <h2 class="h2 rise">普通整數會「無限膨脹」</h2>
           <p class="lede rise">
-            門檻 <span class="math">r</span> 越高，多項式次數越高；
-            在普通整數裡，<span class="math">x<sup>r−1</sup></span> 很快就變成天文數字。
+            門檻 <span class="math"><i>r</i></span> 越高，多項式次數越高；
+            在普通整數裡，<span class="math"><i>x</i><sup><i>r</i>−1</sup></span> 很快就變成天文數字。
           </p>
         </header>
 
         <div class="slide__body grid-2">
           <div class="stack">
             <table class="grow">
-              <caption class="grow__cap">係數全取 255、x 取最大 share 編號 255（f(255)）</caption>
+              <caption class="grow__cap">係數全取 255、<i>x</i> 取最大 share 編號 255（<i>f</i>(255)）</caption>
               <thead class="grow__head">
                 <tr>
-                  <th class="grow__th" scope="col">門檻 r</th>
+                  <th class="grow__th" scope="col">門檻 <i>r</i></th>
                   <th class="grow__th" scope="col">次數</th>
                   <th class="grow__th" scope="col">普通整數的值</th>
-                  <th class="grow__th" scope="col">GF(2<sup>8</sup>) 的值</th>
+                  <th class="grow__th" scope="col"><span class="op">GF</span>(2<sup>8</sup>) 的值</th>
                 </tr>
               </thead>
               <tbody class="grow__body">
@@ -62,9 +62,9 @@
 
             <p class="callout rise">
               <strong>GF 的解法：把結果鎖在集合內</strong><br />
-              每個運算都 <span class="math">mod p</span>（或模 <span class="math">P(x)</span>），
-              值永遠在 <span class="math">0 … p−1</span>；在
-              <span class="math">GF(2<sup>8</sup>)</span> 裡永遠 ≤ 255，剛好一個位元組。
+              每個運算都 <span class="math"><span class="op">mod</span> <i>p</i></span>（或模 <span class="math"><i>P</i>(<i>x</i>)</span>），
+              值永遠在 <span class="math">0 … <i>p</i>−1</span>；在
+              <span class="math"><span class="op">GF</span>(2<sup>8</sup>)</span> 裡永遠 ≤ 255，剛好一個位元組。
             </p>
           </div>
 
@@ -84,7 +84,7 @@
               <path class="axis" d="M364 242l8 6-8 6" />
               <path class="axis" d="M52 262V26" />
               <path class="axis" d="M46 34l6-8 6 8" />
-              <text x="378" y="260">r</text>
+              <text x="378" y="260" font-style="italic">r</text>
               <text x="34" y="30">值</text>
 
               <!-- 上限線：GF(2^8) 的 255 -->
@@ -268,7 +268,7 @@
           <h2 class="h2 rise">還原要靠除法，普通整數做不到</h2>
           <p class="lede rise">
             拉格朗日插值（第 5 章）的公式裡滿是除法；問題不在「除不盡」，
-            而在「除完之後，還原回來的 <span class="math">a<sub>0</sub></span> 不再是原本那個整數」。
+            而在「除完之後，還原回來的 <span class="math"><i>a</i><sub>0</sub></span> 不再是原本那個整數」。
           </p>
         </header>
 
@@ -317,7 +317,7 @@
 
             <p class="callout callout--secret rise">
               <strong>浮點數的坑</strong><br />
-              該是 <span class="math">3</span> 的 <span class="math">a<sub>0</sub></span>
+              該是 <span class="math">3</span> 的 <span class="math"><i>a</i><sub>0</sub></span>
               可能算成 <span class="math">2.9999999</span>；像素值差 1，整張圖就走鐘。
             </p>
           </div>
@@ -333,8 +333,8 @@
             </p>
 
             <ul class="chips rise">
-              <li class="chip chip--brand">除以 b → 乘以 b⁻¹</li>
-              <li class="chip">查表 O(1)</li>
+              <li class="chip chip--brand">除以 <i>b</i> → 乘以 <i>b</i>⁻¹</li>
+              <li class="chip">查表 <span class="op">O</span>(1)</li>
               <li class="chip">結果仍在 0–255</li>
             </ul>
 
@@ -556,8 +556,8 @@
 
             <p class="small muted rise">
               所以 256 個元素的體不能「取模 256」，必須換成以多項式模
-              <span class="math math--sm">P(x)</span> 定義的
-              <span class="math math--sm">GF(2<sup>8</sup>)</span> —— 第 4 章。
+              <span class="math math--sm"><i>P</i>(<i>x</i>)</span> 定義的
+              <span class="math math--sm"><span class="op">GF</span>(2<sup>8</sup>)</span> —— 第 4 章。
             </p>
           </div>
 
@@ -752,9 +752,9 @@
               <p class="card__index">01</p>
               <h3 class="card__title">計算不膨脹</h3>
               <p class="card__text">
-                所有運算都 mod <span class="math math--sm">p</span>（或 mod
-                <span class="math math--sm">P(x)</span>），值永遠留在集合內；
-                <span class="math math--sm">GF(2<sup>8</sup>)</span> 剛好對應一個位元組。
+                所有運算都 <span class="op">mod</span> <span class="math math--sm"><i>p</i></span>（或 <span class="op">mod</span>
+                <span class="math math--sm"><i>P</i>(<i>x</i>)</span>），值永遠留在集合內；
+                <span class="math math--sm"><span class="op">GF</span>(2<sup>8</sup>)</span> 剛好對應一個位元組。
               </p>
             </article>
 
@@ -763,7 +763,7 @@
               <h3 class="card__title">還原不失真</h3>
               <p class="card__text">
                 每個非零元素都有倒數，除法就是乘倒數，沒有小數點誤差；
-                <span class="math math--sm">a<sub>0</sub></span> 一定精準回到原值。
+                <span class="math math--sm"><i>a</i><sub>0</sub></span> 一定精準回到原值。
               </p>
             </article>
 
@@ -771,16 +771,16 @@
               <p class="card__index">03</p>
               <h3 class="card__title">安全有依據</h3>
               <p class="card__text">
-                有限個元素才能做「均勻隨機」的係數：少於 r 張時，
+                有限個元素才能做「均勻隨機」的係數：少於 <i>r</i> 張時，
                 每個可能的 Secret 機率完全相同。
               </p>
             </article>
           </div>
 
           <p class="callout callout--quiet rise">
-            <strong>下一章</strong>：<span class="math">GF(p)</span> 與
-            <span class="math">GF(2<sup>8</sup>)</span> 到底怎麼算 ——
-            XOR 加減法、本原多項式 <span class="math">0x11d</span>、LOG / EXP 查表。
+            <strong>下一章</strong>：<span class="math"><span class="op">GF</span>(<i>p</i>)</span> 與
+            <span class="math"><span class="op">GF</span>(2<sup>8</sup>)</span> 到底怎麼算 ——
+            XOR 加減法、本原多項式 <code>0x11d</code>、LOG / EXP 查表。
           </p>
         </div>
 

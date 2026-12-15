@@ -40,8 +40,8 @@
             <div class="chip chip--brand">方法一 · 推薦</div>
             <h3 class="card__title" style="margin-top: var(--sp-sm);">拉格朗日插值法</h3>
             <p class="card__text">
-              不解聯立，直接構造開關基底 <span class="math">&ell;<sub>i</sub>(0)</span>，直攻常數項 <span class="math">S = f(0)</span>。<br />
-              <strong>複雜度</strong>：<span class="math">O(k<sup>2</sup>)</span>
+              不解聯立，直接構造開關基底 <span class="math"><i>&ell;</i><sub><i>i</i></sub>(0)</span>，直攻常數項 <span class="math"><i>S</i> = <i>f</i>(0)</span>。<br />
+              <strong>複雜度</strong>：<span class="math"><span class="op">O</span>(<i>k</i><sup>2</sup>)</span>
             </p>
           </div>
 
@@ -49,8 +49,8 @@
             <div class="chip chip--dark">方法二 · 線性代數</div>
             <h3 class="card__title" style="margin-top: var(--sp-sm);">行列式解密（克拉瑪公式）</h3>
             <p class="card__text">
-              將聯立方程寫成矩陣，利用克拉瑪公式直接對常數項 <span class="math">a<sub>0</sub></span> 求行列式比值 <span class="math">det(V<sub>0</sub>) / det(V)</span>。<br />
-              <strong>複雜度</strong>：<span class="math">O(k! )</span> 或 <span class="math">O(k<sup>3</sup>)</span>
+              將聯立方程寫成矩陣，利用克拉瑪公式直接對常數項 <span class="math"><i>a</i><sub>0</sub></span> 求行列式比值 <span class="math"><span class="op">det</span>(<i>V</i><sub>0</sub>) / <span class="op">det</span>(<i>V</i>)</span>。<br />
+              <strong>複雜度</strong>：<span class="math"><span class="op">O</span>(<i>k</i>! )</span> 或 <span class="math"><span class="op">O</span>(<i>k</i><sup>3</sup>)</span>
             </p>
           </div>
 
@@ -58,8 +58,8 @@
             <div class="chip chip--dark">方法三 · 線性代數</div>
             <h3 class="card__title" style="margin-top: var(--sp-sm);">高斯消去法</h3>
             <p class="card__text">
-              將 <span class="math">k</span> 個點代入多項式，列成增廣矩陣消去並回代，求得所有係數 <span class="math">a<sub>0</sub>…a<sub>k-1</sub></span>。<br />
-              <strong>複雜度</strong>：<span class="math">O(k<sup>3</sup>)</span>
+              將 <span class="math"><i>k</i></span> 個點代入多項式，列成增廣矩陣消去並回代，求得所有係數 <span class="math"><i>a</i><sub>0</sub>…<i>a</i><sub><i>k</i>−1</sub></span>。<br />
+              <strong>複雜度</strong>：<span class="math"><span class="op">O</span>(<i>k</i><sup>3</sup>)</span>
             </p>
           </div>
         </div>
@@ -69,7 +69,7 @@
       <section class="slide" aria-roledescription="slide" aria-label="拉格朗日原理">
         <header class="slide__head">
           <p class="eyebrow rise">5-2 · 方法一：拉格朗日原理</p>
-          <h2 class="h2 rise">核心原理：為每個點設計專屬「開關」&ell;<sub>i</sub>(x)</h2>
+          <h2 class="h2 rise">核心原理：為每個點設計專屬「開關」<i>&ell;</i><sub><i>i</i></sub>(<i>x</i>)</h2>
         </header>
 
         <div class="slide__body grid-2">
@@ -77,15 +77,15 @@
             <div class="formula rise">
               <span class="formula__label">加權合成</span>
               <span class="math">
-                f(x) = &sum;<sub>i=1</sub><sup>k</sup> y<sub>i</sub> &middot; &ell;<sub>i</sub>(x)
+                <i>f</i>(<i>x</i>) = &sum;<sub><i>i</i>=1</sub><sup><i>k</i></sup> <i>y</i><sub><i>i</i></sub> &middot; <i>&ell;</i><sub><i>i</i></sub>(<i>x</i>)
               </span>
             </div>
             <div class="card rise">
               <h3 class="card__title">開關性質 (Kronecker Delta)</h3>
               <p class="card__text">
-                &bull; 在自己家：<span class="math">&ell;<sub>i</sub>(x<sub>i</sub>) = <strong>1</strong></span><br />
-                &bull; 在別人家：<span class="math">&ell;<sub>i</sub>(x<sub>j</sub>) = <strong>0</strong></span>（<span class="math">j &ne; i</span>）<br />
-                代入任意 <span class="math">x<sub>m</sub></span> 時，只有 <span class="math">y<sub>m</sub> &middot; 1</span> 活著，其餘全為 <span class="math">0</span>！
+                &bull; 在自己家：<span class="math"><i>&ell;</i><sub><i>i</i></sub>(<i>x</i><sub><i>i</i></sub>) = <strong>1</strong></span><br />
+                &bull; 在別人家：<span class="math"><i>&ell;</i><sub><i>i</i></sub>(<i>x</i><sub><i>j</i></sub>) = <strong>0</strong></span>（<span class="math"><i>j</i> &ne; <i>i</i></span>）<br />
+                代入任意 <span class="math"><i>x</i><sub><i>m</i></sub></span> 時，只有 <span class="math"><i>y</i><sub><i>m</i></sub> &middot; 1</span> 活著，其餘全為 <span class="math">0</span>！
               </p>
             </div>
           </div>
@@ -106,20 +106,20 @@
 
                 <!-- x1, x2, x3 markers -->
                 <circle cx="100" cy="65" r="6" fill="#10b981" stroke="#fff" stroke-width="1.5" />
-                <text x="90" y="50" font-size="12" font-weight="bold" fill="#10b981">ℓ₁(x₁)=1</text>
-                <text x="94" y="188" font-size="12" fill="currentColor" opacity="0.8">x₁</text>
+                <text x="90" y="50" font-size="12" font-weight="bold" fill="#10b981" font-style="italic">ℓ₁(x₁)=1</text>
+                <text x="94" y="188" font-size="12" fill="currentColor" opacity="0.8" font-style="italic">x₁</text>
 
                 <circle cx="220" cy="170" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
-                <text x="200" y="155" font-size="12" font-weight="bold" fill="#ef4444">ℓ₁(x₂)=0</text>
-                <text x="214" y="188" font-size="12" fill="currentColor" opacity="0.8">x₂</text>
+                <text x="200" y="155" font-size="12" font-weight="bold" fill="#ef4444" font-style="italic">ℓ₁(x₂)=0</text>
+                <text x="214" y="188" font-size="12" fill="currentColor" opacity="0.8" font-style="italic">x₂</text>
 
                 <circle cx="340" cy="170" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
-                <text x="320" y="155" font-size="12" font-weight="bold" fill="#ef4444">ℓ₁(x₃)=0</text>
-                <text x="334" y="188" font-size="12" fill="currentColor" opacity="0.8">x₃</text>
+                <text x="320" y="155" font-size="12" font-weight="bold" fill="#ef4444" font-style="italic">ℓ₁(x₃)=0</text>
+                <text x="334" y="188" font-size="12" fill="currentColor" opacity="0.8" font-style="italic">x₃</text>
               </svg>
             </div>
             <p class="callout rise">
-              <strong>兩步構造</strong>：分子 <span class="math">&prod;(x &minus; x<sub>j</sub>)</span> 讓別人家歸 <strong>0</strong>；分母 <span class="math">&prod;(x<sub>i</sub> &minus; x<sub>j</sub>)</span> 讓自己家變 <strong>1</strong>。最後 <span class="math">&sum; y<sub>i</sub>&ell;<sub>i</sub>(0)</span> 即得秘密！
+              <strong>兩步構造</strong>：分子 <span class="math">&prod;(<i>x</i> &minus; <i>x</i><sub><i>j</i></sub>)</span> 讓別人家歸 <strong>0</strong>；分母 <span class="math">&prod;(<i>x</i><sub><i>i</i></sub> &minus; <i>x</i><sub><i>j</i></sub>)</span> 讓自己家變 <strong>1</strong>。最後 <span class="math">&sum; <i>y</i><sub><i>i</i></sub><i>&ell;</i><sub><i>i</i></sub>(0)</span> 即得秘密！
             </p>
           </div>
         </div>
@@ -137,19 +137,19 @@
             <div class="formula rise">
               <span class="formula__label">標準實數 / 模 p 公式</span>
               <span class="math">
-                &ell;<sub>i</sub>(0) = &prod;<sub>j &ne; i</sub> <span class="math-frac"><span class="math-num">0 &minus; x<sub>j</sub></span><span class="math-den">x<sub>i</sub> &minus; x<sub>j</sub></span></span>
+                <i>&ell;</i><sub><i>i</i></sub>(0) = &prod;<sub><i>j</i> &ne; <i>i</i></sub> <span class="math-frac"><span class="math-num">0 &minus; <i>x</i><sub><i>j</i></sub></span><span class="math-den"><i>x</i><sub><i>i</i></sub> &minus; <i>x</i><sub><i>j</i></sub></span></span>
               </span>
             </div>
 
             <p class="body-text rise">
-              傳統算式中包含負號 <span class="math">&minus;x<sub>j</sub></span> 與減法 <span class="math">x<sub>i</sub> &minus; x<sub>j</sub></span>，需要處理負數取模運算。
+              傳統算式中包含負號 <span class="math">&minus;<i>x</i><sub><i>j</i></sub></span> 與減法 <span class="math"><i>x</i><sub><i>i</i></sub> &minus; <i>x</i><sub><i>j</i></sub></span>，需要處理負數取模運算。
             </p>
 
             <div class="card rise">
               <h3 class="card__title">GF(2<sup>8</sup>) 特殊代數性質</h3>
               <ul class="chips rise" style="margin-top: var(--sp-xs);">
-                <li class="chip chip--brand">加法等於減法：a &minus; b = a &oplus; b</li>
-                <li class="chip chip--brand">相反數等於自身：&minus;x = x</li>
+                <li class="chip chip--brand">加法等於減法：<i>a</i> &minus; <i>b</i> = <i>a</i> &oplus; <i>b</i></li>
+                <li class="chip chip--brand">相反數等於自身：&minus;<i>x</i> = <i>x</i></li>
               </ul>
             </div>
           </div>
@@ -158,19 +158,19 @@
             <div class="formula formula--accent rise">
               <span class="formula__label">GF(2<sup>8</sup>) 專用極簡公式</span>
               <span class="math">
-                &ell;<sub>i</sub>(0) = &prod;<sub>j &ne; i</sub> <span class="math-frac"><span class="math-num">x<sub>j</sub></span><span class="math-den">x<sub>i</sub> &oplus; x<sub>j</sub></span></span>
+                <i>&ell;</i><sub><i>i</i></sub>(0) = &prod;<sub><i>j</i> &ne; <i>i</i></sub> <span class="math-frac"><span class="math-num"><i>x</i><sub><i>j</i></sub></span><span class="math-den"><i>x</i><sub><i>i</i></sub> &oplus; <i>x</i><sub><i>j</i></sub></span></span>
               </span>
             </div>
 
             <p class="body-text rise">
               <strong>三大實作轉換</strong>：<br />
-              1. 分子 <span class="math">0 &minus; x<sub>j</sub></span> 直接簡化為 <span class="math">x<sub>j</sub></span>。<br />
-              2. 分母 <span class="math">x<sub>i</sub> &minus; x<sub>j</sub></span> 替換為 <span class="math">x<sub>i</sub> &oplus; x<sub>j</sub></span>（XOR）。<br />
-              3. 分數除法與累乘呼叫 <span class="math">GF28.div</span> 與 <span class="math">GF28.mul</span> 查表。
+              1. 分子 <span class="math">0 &minus; <i>x</i><sub><i>j</i></sub></span> 直接簡化為 <span class="math"><i>x</i><sub><i>j</i></sub></span>。<br />
+              2. 分母 <span class="math"><i>x</i><sub><i>i</i></sub> &minus; <i>x</i><sub><i>j</i></sub></span> 替換為 <span class="math"><i>x</i><sub><i>i</i></sub> &oplus; <i>x</i><sub><i>j</i></sub></span>（XOR）。<br />
+              3. 分數除法與累乘呼叫 <code>GF28.div</code> 與 <code>GF28.mul</code> 查表。
             </p>
 
             <p class="callout rise">
-              <strong>零負數困擾</strong>：完全不需要像整數模運算加上質數 <span class="math">p</span> 轉正，運算乾淨俐落！
+              <strong>零負數困擾</strong>：完全不需要像整數模運算加上質數 <span class="math"><i>p</i></span> 轉正，運算乾淨俐落！
             </p>
           </div>
         </div>
@@ -180,39 +180,39 @@
       <section class="slide" aria-roledescription="slide" aria-label="數值演算法實例">
         <header class="slide__head">
           <p class="eyebrow rise">5-3 · 數值計算實例</p>
-          <h2 class="h2 rise">兩點還原實例：以 k = 2 為例一步步算</h2>
+          <h2 class="h2 rise">兩點還原實例：以 <i>k</i> = 2 為例一步步算</h2>
         </header>
 
         <div class="slide__body grid-2">
           <div class="card rise">
             <div class="chip chip--dark">已知條件與 Share</div>
             <p class="card__text" style="margin-top: var(--sp-sm);">
-              設秘密 <span class="math">S = 123</span>，多項式一次斜率 <span class="math">a<sub>1</sub> = 45</span>。<br />
+              設秘密 <span class="math"><i>S</i> = 123</span>，多項式一次斜率 <span class="math"><i>a</i><sub>1</sub> = 45</span>。<br />
               產生兩份 Share：<br />
-              &bull; 點 1：<span class="math">(x<sub>1</sub>, y<sub>1</sub>) = (1, 86)</span><br />
-              &bull; 點 2：<span class="math">(x<sub>2</sub>, y<sub>2</sub>) = (2, 33)</span>
+              &bull; 點 1：<span class="math">(<i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>) = (1, 86)</span><br />
+              &bull; 點 2：<span class="math">(<i>x</i><sub>2</sub>, <i>y</i><sub>2</sub>) = (2, 33)</span>
             </p>
             <div class="formula rise" style="margin-top: var(--sp-md);">
               <span class="formula__label">分母計算</span>
-              <span class="math">x<sub>1</sub> &oplus; x<sub>2</sub> = 1 &oplus; 2 = 3</span>
+              <span class="math"><i>x</i><sub>1</sub> &oplus; <i>x</i><sub>2</sub> = 1 &oplus; 2 = 3</span>
             </div>
           </div>
 
           <div class="stack">
             <div class="card card--spot rise">
-              <h3 class="card__title">步驟 1：求基底係數 &ell;<sub>i</sub>(0)</h3>
+              <h3 class="card__title">步驟 1：求基底係數 <i>&ell;</i><sub><i>i</i></sub>(0)</h3>
               <p class="card__text">
-                &bull; <span class="math">&ell;<sub>1</sub>(0) = x<sub>2</sub> / (x<sub>1</sub> &oplus; x<sub>2</sub>) = 2 / 3 = 245</span><br />
-                &bull; <span class="math">&ell;<sub>2</sub>(0) = x<sub>1</sub> / (x<sub>2</sub> &oplus; x<sub>1</sub>) = 1 / 3 = 244</span>
+                &bull; <span class="math"><i>&ell;</i><sub>1</sub>(0) = <i>x</i><sub>2</sub> / (<i>x</i><sub>1</sub> &oplus; <i>x</i><sub>2</sub>) = 2 / 3 = 245</span><br />
+                &bull; <span class="math"><i>&ell;</i><sub>2</sub>(0) = <i>x</i><sub>1</sub> / (<i>x</i><sub>2</sub> &oplus; <i>x</i><sub>1</sub>) = 1 / 3 = 244</span>
               </p>
             </div>
 
             <div class="card rise">
-              <h3 class="card__title">步驟 2：乘上 y<sub>i</sub> 並累加（XOR）</h3>
+              <h3 class="card__title">步驟 2：乘上 <i>y</i><sub><i>i</i></sub> 並累加（XOR）</h3>
               <p class="card__text">
-                &bull; 項 1：<span class="math">y<sub>1</sub> &middot; &ell;<sub>1</sub>(0) = 86 &times; 245 = 100</span><br />
-                &bull; 項 2：<span class="math">y<sub>2</sub> &middot; &ell;<sub>2</sub>(0) = 33 &times; 244 = 31</span><br />
-                &bull; 還原常數項：<span class="math">S = 100 &oplus; 31 = 123</span> &check;
+                &bull; 項 1：<span class="math"><i>y</i><sub>1</sub> &middot; <i>&ell;</i><sub>1</sub>(0) = 86 &times; 245 = 100</span><br />
+                &bull; 項 2：<span class="math"><i>y</i><sub>2</sub> &middot; <i>&ell;</i><sub>2</sub>(0) = 33 &times; 244 = 31</span><br />
+                &bull; 還原常數項：<span class="math"><i>S</i> = 100 &oplus; 31 = 123</span> &check;
               </p>
             </div>
           </div>
@@ -262,8 +262,8 @@
                 <li class="chip chip--dark">零開銷乘除</li>
               </ul>
               <p class="card__text" style="margin-top: var(--sp-sm);">
-                1. <strong>門檻過濾</strong>：隨意選取任意 <span class="math">k</span> 個點（<code>slice(0, k)</code>），多給的點不影響結果。<br />
-                2. <strong>防重檢查</strong>：若 <span class="math">x<sub>i</sub> = x<sub>j</sub></span>，分母為 0 會報錯。<br />
+                1. <strong>門檻過濾</strong>：隨意選取任意 <span class="math"><i>k</i></span> 個點（<code>slice(0, k)</code>），多給的點不影響結果。<br />
+                2. <strong>防重檢查</strong>：若 <span class="math"><i>x</i><sub><i>i</i></sub> = <i>x</i><sub><i>j</i></sub></span>，分母為 0 會報錯。<br />
                 3. <strong>模運算封閉</strong>：所有加、乘、除全調用 <code>gf</code> 庫，中間計算永不溢位。
               </p>
             </div>
@@ -287,17 +287,17 @@
         <div class="slide__body grid-2">
           <div class="stack">
             <p class="body-text rise">
-              以門檻 <span class="math">k = 3</span> 為例，拿到三個 Share
-              <span class="math">(x<sub>1</sub>, y<sub>1</sub>)、(x<sub>2</sub>, y<sub>2</sub>)、(x<sub>3</sub>, y<sub>3</sub>)</span>，
-              代入 <span class="math">f(x) = a<sub>0</sub> + a<sub>1</sub>x + a<sub>2</sub>x<sup>2</sup></span>：
+              以門檻 <span class="math"><i>k</i> = 3</span> 為例，拿到三個 Share
+              <span class="math">(<i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>)、(<i>x</i><sub>2</sub>, <i>y</i><sub>2</sub>)、(<i>x</i><sub>3</sub>, <i>y</i><sub>3</sub>)</span>，
+              代入 <span class="math"><i>f</i>(<i>x</i>) = <i>a</i><sub>0</sub> + <i>a</i><sub>1</sub><i>x</i> + <i>a</i><sub>2</sub><i>x</i><sup>2</sup></span>：
             </p>
 
             <div class="formula rise">
               <span class="formula__label">線性方程組</span>
               <span class="math">
-                y<sub>1</sub> = a<sub>0</sub> &plus; a<sub>1</sub>x<sub>1</sub> &plus; a<sub>2</sub>x<sub>1</sub><sup>2</sup><br />
-                y<sub>2</sub> = a<sub>0</sub> &plus; a<sub>1</sub>x<sub>2</sub> &plus; a<sub>2</sub>x<sub>2</sub><sup>2</sup><br />
-                y<sub>3</sub> = a<sub>0</sub> &plus; a<sub>1</sub>x<sub>3</sub> &plus; a<sub>2</sub>x<sub>3</sub><sup>2</sup>
+                <i>y</i><sub>1</sub> = <i>a</i><sub>0</sub> &plus; <i>a</i><sub>1</sub><i>x</i><sub>1</sub> &plus; <i>a</i><sub>2</sub><i>x</i><sub>1</sub><sup>2</sup><br />
+                <i>y</i><sub>2</sub> = <i>a</i><sub>0</sub> &plus; <i>a</i><sub>1</sub><i>x</i><sub>2</sub> &plus; <i>a</i><sub>2</sub><i>x</i><sub>2</sub><sup>2</sup><br />
+                <i>y</i><sub>3</sub> = <i>a</i><sub>0</sub> &plus; <i>a</i><sub>1</sub><i>x</i><sub>3</sub> &plus; <i>a</i><sub>2</sub><i>x</i><sub>3</sub><sup>2</sup>
               </span>
             </div>
 
@@ -340,27 +340,27 @@
                 <span class="dl-det__label"><i>Δ</i> =</span>
                 <span class="dl-mat dl-mat--det dl-mat--cols3">
                   <span class="dl-mat__cell">1</span>
-                  <span class="dl-mat__cell">x<sub>1</sub></span>
-                  <span class="dl-mat__cell">x<sub>1</sub><sup>2</sup></span>
+                  <span class="dl-mat__cell"><i>x</i><sub>1</sub></span>
+                  <span class="dl-mat__cell"><i>x</i><sub>1</sub><sup>2</sup></span>
                   <span class="dl-mat__cell">1</span>
-                  <span class="dl-mat__cell">x<sub>2</sub></span>
-                  <span class="dl-mat__cell">x<sub>2</sub><sup>2</sup></span>
+                  <span class="dl-mat__cell"><i>x</i><sub>2</sub></span>
+                  <span class="dl-mat__cell"><i>x</i><sub>2</sub><sup>2</sup></span>
                   <span class="dl-mat__cell">1</span>
-                  <span class="dl-mat__cell">x<sub>3</sub></span>
-                  <span class="dl-mat__cell">x<sub>3</sub><sup>2</sup></span>
+                  <span class="dl-mat__cell"><i>x</i><sub>3</sub></span>
+                  <span class="dl-mat__cell"><i>x</i><sub>3</sub><sup>2</sup></span>
                 </span>
               </span>
             </div>
 
             <p class="body-text rise">
               <span class="math"><i>Δ</i></span> 是係數矩陣的行列式（凡德蒙行列式）。
-              接著把「某一欄」換成右邊的 <span class="math">y</span> 向量，得到
+              接著把「某一欄」換成右邊的 <span class="math"><i>y</i></span> 向量，得到
               <span class="math"><i>Δ</i><sub>0</sub>、<i>Δ</i><sub>1</sub>、<i>Δ</i><sub>2</sub></span>，
-              就能用克拉瑪公式 <span class="math">a<sub>0</sub> = <i>Δ</i><sub>0</sub> / <i>Δ</i></span> 直接取回秘密。
+              就能用克拉瑪公式 <span class="math"><i>a</i><sub>0</sub> = <i>Δ</i><sub>0</sub> / <i>Δ</i></span> 直接取回秘密。
             </p>
 
             <p class="callout rise">
-              <strong>關鍵</strong>：只要秘密 <span class="math">a<sub>0</sub></span>，所以實際只算
+              <strong>關鍵</strong>：只要秘密 <span class="math"><i>a</i><sub>0</sub></span>，所以實際只算
               <span class="math"><i>Δ</i></span> 與 <span class="math"><i>Δ</i><sub>0</sub></span>；
               <span class="math"><i>Δ</i><sub>1</sub>、<i>Δ</i><sub>2</sub></span> 是同一個手法換欄，用來對照。
             </p>
@@ -490,28 +490,28 @@
               <div class="dl__eqhead">被替換的欄位</div>
               <div class="dl__eq math">
                 <div class="dl__row">
-                  <span class="dl__cell dl__cell--y">y<sub>1</sub> =</span>
-                  <span class="dl__cell dl__col dl__col--a0">a<sub>0</sub></span>
+                  <span class="dl__cell dl__cell--y"><i>y</i><sub>1</sub> =</span>
+                  <span class="dl__cell dl__col dl__col--a0"><i>a</i><sub>0</sub></span>
                   <span class="dl__cell">+</span>
-                  <span class="dl__cell dl__col dl__col--a1">a<sub>1</sub>x<sub>1</sub></span>
+                  <span class="dl__cell dl__col dl__col--a1"><i>a</i><sub>1</sub><i>x</i><sub>1</sub></span>
                   <span class="dl__cell">+</span>
-                  <span class="dl__cell dl__col dl__col--a2">a<sub>2</sub>x<sub>1</sub><sup>2</sup></span>
+                  <span class="dl__cell dl__col dl__col--a2"><i>a</i><sub>2</sub><i>x</i><sub>1</sub><sup>2</sup></span>
                 </div>
                 <div class="dl__row">
-                  <span class="dl__cell dl__cell--y">y<sub>2</sub> =</span>
-                  <span class="dl__cell dl__col dl__col--a0">a<sub>0</sub></span>
+                  <span class="dl__cell dl__cell--y"><i>y</i><sub>2</sub> =</span>
+                  <span class="dl__cell dl__col dl__col--a0"><i>a</i><sub>0</sub></span>
                   <span class="dl__cell">+</span>
-                  <span class="dl__cell dl__col dl__col--a1">a<sub>1</sub>x<sub>2</sub></span>
+                  <span class="dl__cell dl__col dl__col--a1"><i>a</i><sub>1</sub><i>x</i><sub>2</sub></span>
                   <span class="dl__cell">+</span>
-                  <span class="dl__cell dl__col dl__col--a2">a<sub>2</sub>x<sub>2</sub><sup>2</sup></span>
+                  <span class="dl__cell dl__col dl__col--a2"><i>a</i><sub>2</sub><i>x</i><sub>2</sub><sup>2</sup></span>
                 </div>
                 <div class="dl__row">
-                  <span class="dl__cell dl__cell--y">y<sub>3</sub> =</span>
-                  <span class="dl__cell dl__col dl__col--a0">a<sub>0</sub></span>
+                  <span class="dl__cell dl__cell--y"><i>y</i><sub>3</sub> =</span>
+                  <span class="dl__cell dl__col dl__col--a0"><i>a</i><sub>0</sub></span>
                   <span class="dl__cell">+</span>
-                  <span class="dl__cell dl__col dl__col--a1">a<sub>1</sub>x<sub>3</sub></span>
+                  <span class="dl__cell dl__col dl__col--a1"><i>a</i><sub>1</sub><i>x</i><sub>3</sub></span>
                   <span class="dl__cell">+</span>
-                  <span class="dl__cell dl__col dl__col--a2">a<sub>2</sub>x<sub>3</sub><sup>2</sup></span>
+                  <span class="dl__cell dl__col dl__col--a2"><i>a</i><sub>2</sub><i>x</i><sub>3</sub><sup>2</sup></span>
                 </div>
               </div>
             </div>
@@ -519,55 +519,55 @@
             <!-- ② 三個行列式：y 分別落在 a₀ / a₁ / a₂ 那一欄 -->
             <div class="dl__dets">
               <div class="dl__card" data-on="0">
-                <p class="dl__name">y 取代 <span class="dl__hl dl__hl--a0">a<sub>0</sub> 欄</span></p>
+                <p class="dl__name"><i>y</i> 取代 <span class="dl__hl dl__hl--a0"><i>a</i><sub>0</sub> 欄</span></p>
                 <span class="math dl-det">
                   <span class="dl-det__label"><i>Δ</i><sub>0</sub> =</span>
                   <span class="dl-mat dl-mat--det dl-mat--cols3">
-                    <span class="dl-det__cell dl-mat__cell">y<sub>1</sub></span>
-                    <span class="dl-mat__cell">x<sub>1</sub></span>
-                    <span class="dl-mat__cell">x<sub>1</sub><sup>2</sup></span>
-                    <span class="dl-det__cell dl-mat__cell">y<sub>2</sub></span>
-                    <span class="dl-mat__cell">x<sub>2</sub></span>
-                    <span class="dl-mat__cell">x<sub>2</sub><sup>2</sup></span>
-                    <span class="dl-det__cell dl-mat__cell">y<sub>3</sub></span>
-                    <span class="dl-mat__cell">x<sub>3</sub></span>
-                    <span class="dl-mat__cell">x<sub>3</sub><sup>2</sup></span>
+                    <span class="dl-det__cell dl-mat__cell"><i>y</i><sub>1</sub></span>
+                    <span class="dl-mat__cell"><i>x</i><sub>1</sub></span>
+                    <span class="dl-mat__cell"><i>x</i><sub>1</sub><sup>2</sup></span>
+                    <span class="dl-det__cell dl-mat__cell"><i>y</i><sub>2</sub></span>
+                    <span class="dl-mat__cell"><i>x</i><sub>2</sub></span>
+                    <span class="dl-mat__cell"><i>x</i><sub>2</sub><sup>2</sup></span>
+                    <span class="dl-det__cell dl-mat__cell"><i>y</i><sub>3</sub></span>
+                    <span class="dl-mat__cell"><i>x</i><sub>3</sub></span>
+                    <span class="dl-mat__cell"><i>x</i><sub>3</sub><sup>2</sup></span>
                   </span>
                 </span>
               </div>
 
               <div class="dl__card" data-on="1">
-                <p class="dl__name">y 取代 <span class="dl__hl dl__hl--a1">a<sub>1</sub> 欄</span></p>
+                <p class="dl__name"><i>y</i> 取代 <span class="dl__hl dl__hl--a1"><i>a</i><sub>1</sub> 欄</span></p>
                 <span class="math dl-det">
                   <span class="dl-det__label"><i>Δ</i><sub>1</sub> =</span>
                   <span class="dl-mat dl-mat--det dl-mat--cols3">
                     <span class="dl-mat__cell">1</span>
-                    <span class="dl-det__cell dl-mat__cell">y<sub>1</sub></span>
-                    <span class="dl-mat__cell">x<sub>1</sub><sup>2</sup></span>
+                    <span class="dl-det__cell dl-mat__cell"><i>y</i><sub>1</sub></span>
+                    <span class="dl-mat__cell"><i>x</i><sub>1</sub><sup>2</sup></span>
                     <span class="dl-mat__cell">1</span>
-                    <span class="dl-det__cell dl-mat__cell">y<sub>2</sub></span>
-                    <span class="dl-mat__cell">x<sub>2</sub><sup>2</sup></span>
+                    <span class="dl-det__cell dl-mat__cell"><i>y</i><sub>2</sub></span>
+                    <span class="dl-mat__cell"><i>x</i><sub>2</sub><sup>2</sup></span>
                     <span class="dl-mat__cell">1</span>
-                    <span class="dl-det__cell dl-mat__cell">y<sub>3</sub></span>
-                    <span class="dl-mat__cell">x<sub>3</sub><sup>2</sup></span>
+                    <span class="dl-det__cell dl-mat__cell"><i>y</i><sub>3</sub></span>
+                    <span class="dl-mat__cell"><i>x</i><sub>3</sub><sup>2</sup></span>
                   </span>
                 </span>
               </div>
 
               <div class="dl__card" data-on="2">
-                <p class="dl__name">y 取代 <span class="dl__hl dl__hl--a2">a<sub>2</sub> 欄</span></p>
+                <p class="dl__name"><i>y</i> 取代 <span class="dl__hl dl__hl--a2"><i>a</i><sub>2</sub> 欄</span></p>
                 <span class="math dl-det">
                   <span class="dl-det__label"><i>Δ</i><sub>2</sub> =</span>
                   <span class="dl-mat dl-mat--det dl-mat--cols3">
                     <span class="dl-mat__cell">1</span>
-                    <span class="dl-mat__cell">x<sub>1</sub></span>
-                    <span class="dl-det__cell dl-mat__cell">y<sub>1</sub></span>
+                    <span class="dl-mat__cell"><i>x</i><sub>1</sub></span>
+                    <span class="dl-det__cell dl-mat__cell"><i>y</i><sub>1</sub></span>
                     <span class="dl-mat__cell">1</span>
-                    <span class="dl-mat__cell">x<sub>2</sub></span>
-                    <span class="dl-det__cell dl-mat__cell">y<sub>2</sub></span>
+                    <span class="dl-mat__cell"><i>x</i><sub>2</sub></span>
+                    <span class="dl-det__cell dl-mat__cell"><i>y</i><sub>2</sub></span>
                     <span class="dl-mat__cell">1</span>
-                    <span class="dl-mat__cell">x<sub>3</sub></span>
-                    <span class="dl-det__cell dl-mat__cell">y<sub>3</sub></span>
+                    <span class="dl-mat__cell"><i>x</i><sub>3</sub></span>
+                    <span class="dl-det__cell dl-mat__cell"><i>y</i><sub>3</sub></span>
                   </span>
                 </span>
               </div>
@@ -577,10 +577,10 @@
             <!-- ③ 結論：克拉瑪公式 -->
             <p class="callout callout--ok dl__result">
               <strong>克拉瑪公式</strong>：
-              <span class="math">a<sub>0</sub> = <i>Δ</i><sub>0</sub> / <i>Δ</i></span>、
-              <span class="math">a<sub>1</sub> = <i>Δ</i><sub>1</sub> / <i>Δ</i></span>、
-              <span class="math">a<sub>2</sub> = <i>Δ</i><sub>2</sub> / <i>Δ</i></span>。
-              只要秘密 <span class="math">a<sub>0</sub></span>，算到 <span class="math"><i>Δ</i><sub>0</sub></span> 就停手。
+              <span class="math"><i>a</i><sub>0</sub> = <i>Δ</i><sub>0</sub> / <i>Δ</i></span>、
+              <span class="math"><i>a</i><sub>1</sub> = <i>Δ</i><sub>1</sub> / <i>Δ</i></span>、
+              <span class="math"><i>a</i><sub>2</sub> = <i>Δ</i><sub>2</sub> / <i>Δ</i></span>。
+              只要秘密 <span class="math"><i>a</i><sub>0</sub></span>，算到 <span class="math"><i>Δ</i><sub>0</sub></span> 就停手。
             </p>
 
             <div class="dl__bar">
@@ -592,8 +592,8 @@
 
         <noscript>
           <p class="slide__body small muted">
-            逐格播放需要 JavaScript。靜態內容：<i>Δ</i>₀ 把第一欄換成 y、<i>Δ</i>₁ 把第二欄換成 y、<i>Δ</i>₂ 把第三欄換成 y，
-            最後以 a₀ = <i>Δ</i>₀ / <i>Δ</i> 取回秘密。
+            逐格播放需要 JavaScript。靜態內容：<i>Δ</i>₀ 把第一欄換成 <i>y</i>、<i>Δ</i>₁ 把第二欄換成 <i>y</i>、<i>Δ</i>₂ 把第三欄換成 <i>y</i>，
+            最後以 <i>a</i>₀ = <i>Δ</i>₀ / <i>Δ</i> 取回秘密。
           </p>
         </noscript>
 
@@ -915,11 +915,11 @@
         <div class="slide__body grid-2">
           <div class="stack stack--tight">
             <p class="body-text rise">
-              在 <span class="math">(r, n)</span> 機制中，收集任意 <span class="math">r</span> 位參與者的分享值
-              <span class="math">{(x<sub>1</sub>, y<sub>1</sub>), …, (x<sub>r</sub>, y<sub>r</sub>)}</span>。
-              依論文第二章，代入多項式建立 <span class="math">r</span> 個聯立方程：
+              在 <span class="math">(<i>r</i>, <i>n</i>)</span> 機制中，收集任意 <span class="math"><i>r</i></span> 位參與者的分享值
+              <span class="math">{(<i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>), …, (<i>x</i><sub><i>r</i></sub>, <i>y</i><sub><i>r</i></sub>)}</span>。
+              依論文第二章，代入多項式建立 <span class="math"><i>r</i></span> 個聯立方程：
               <span class="math" style="display:block; margin: 2px 0 6px;">
-                <i>y<sub>i</sub></i> = <i>a</i><sub>0</sub> + <i>a</i><sub>1</sub><i>x<sub>i</sub></i> + ⋯ + <i>a</i><sub><i>r</i>−1</sub><i>x<sub>i</sub></i><sup><i>r</i>−1</sup>
+                <i>y</i><sub><i>i</i></sub> = <i>a</i><sub>0</sub> + <i>a</i><sub>1</sub><i>x</i><sub><i>i</i></sub> + ⋯ + <i>a</i><sub><i>r</i>−1</sub><i>x</i><sub><i>i</i></sub><sup><i>r</i>−1</sup>
               </span>
             </p>
 
@@ -928,7 +928,7 @@
                 <span class="step__num" style="width: 26px; height: 26px; font-size: 13px;">1</span>
                 <div class="step__body" style="font-size: 14.5px; line-height: 1.5;">
                   <strong class="step__title" style="font-size: 15px;">建立凡德蒙增廣矩陣</strong>
-                  以點座標次方項與分享值組成 <span class="math">[V | y]</span> 線性系統。
+                  以點座標次方項與分享值組成 <span class="math">[<i>V</i> | <i>y</i>]</span> 線性系統。
                 </div>
               </li>
               <li class="step" style="padding: 10px 14px; gap: 12px;">
@@ -941,14 +941,14 @@
               <li class="step" style="padding: 10px 14px; gap: 12px;">
                 <span class="step__num" style="width: 26px; height: 26px; font-size: 13px;">3</span>
                 <div class="step__body" style="font-size: 14.5px; line-height: 1.5;">
-                  <strong class="step__title" style="font-size: 15px;">反向代入求得常數項 a₀</strong>
-                  由下而上反向求解未知數，解得 <span class="math">a<sub>0</sub></span> 即為原影像像素通道值。
+                  <strong class="step__title" style="font-size: 15px;">反向代入求得常數項 <i>a</i>₀</strong>
+                  由下而上反向求解未知數，解得 <span class="math"><i>a</i><sub>0</sub></span> 即為原影像像素通道值。
                 </div>
               </li>
             </ul>
 
             <p class="callout callout--quiet rise" style="padding: 10px 16px; margin: 0; font-size: 13.5px; line-height: 1.6;">
-              <strong>方法比較</strong>：拉格朗日插值可直算常數項 <span class="math">a<sub>0</sub></span>；高斯消去法為通用代數解法，可同時解出整條多項式所有係數。
+              <strong>方法比較</strong>：拉格朗日插值可直算常數項 <span class="math"><i>a</i><sub>0</sub></span>；高斯消去法為通用代數解法，可同時解出整條多項式所有係數。
             </p>
           </div>
 
@@ -976,16 +976,16 @@
               <!-- 矩陣容器框 -->
               <rect x="15" y="15" width="390" height="125" rx="10" fill="#f8fafc" stroke="#ccd4e3" stroke-width="1.5" />
               <text x="30" y="38" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="#2f57d6">
-                【1. 凡德蒙增廣矩陣 [V | y]】
+                【1. 凡德蒙增廣矩陣 [<tspan font-style="italic">V</tspan> | <tspan font-style="italic">y</tspan>]】
               </text>
 
               <!-- 矩陣內容文字 -->
               <g font-family="var(--font-mono)" font-size="12" fill="#121a2b">
-                <text x="35" y="65">1  x₁  x₁² ⋯ x₁ʳ⁻¹</text>
-                <text x="260" y="65" fill="#2f57d6" font-weight="700">| y₁</text>
+                <text x="35" y="65" font-style="italic">1  x₁  x₁² ⋯ x₁ʳ⁻¹</text>
+                <text x="260" y="65" fill="#2f57d6" font-weight="700" font-style="italic">| y₁</text>
 
-                <text x="35" y="90">1  x₂  x₂² ⋯ x₂ʳ⁻¹</text>
-                <text x="260" y="90" fill="#2f57d6" font-weight="700">| y₂</text>
+                <text x="35" y="90" font-style="italic">1  x₂  x₂² ⋯ x₂ʳ⁻¹</text>
+                <text x="260" y="90" fill="#2f57d6" font-weight="700" font-style="italic">| y₂</text>
 
                 <text x="35" y="115">⋮   ⋮    ⋮   ⋱   ⋮   </text>
                 <text x="260" y="115" fill="#2f57d6" font-weight="700">| ⋮ </text>
@@ -1005,12 +1005,12 @@
                 <text x="30" y="208" font-size="12" font-weight="700" fill="#22409f">
                   【2. 階梯形矩陣 → 反向代入求解】
                 </text>
-                <text x="35" y="234">1  u₁₂  u₁₃ ⋯ u₁ᵣ | c₁  ⇒ 倒推求解</text>
-                <text x="35" y="258" font-weight="700" fill="#d97706">a₀ (原像素值)</text>
-                <text x="145" y="258" font-size="11.5" fill="#4b5670">與所有未知係數 (a₀…aᵣ₋₁) 全數解出</text>
+                <text x="35" y="234" font-style="italic">1  u₁₂  u₁₃ ⋯ u₁ᵣ | c₁  ⇒ 倒推求解</text>
+                <text x="35" y="258" font-weight="700" fill="#d97706" font-style="italic">a₀ (原像素值)</text>
+                <text x="145" y="258" font-size="11.5" fill="#4b5670">與所有未知係數 <tspan font-style="italic">(a₀…aᵣ₋₁)</tspan> 全數解出</text>
               </g>
             </svg>
-            <figcaption>建立增廣矩陣經列運算化為階梯形，反向代入精確求回機密值 a₀</figcaption>
+            <figcaption>建立增廣矩陣經列運算化為階梯形，反向代入精確求回機密值 <i>a</i>₀</figcaption>
           </figure>
         </div>
       </section>
@@ -1025,16 +1025,16 @@
         <div class="slide__body grid-2">
           <div class="stack">
             <p class="body-text rise">
-              沿用前面的兩個 Share：<span class="math">(x<sub>1</sub>, y<sub>1</sub>) = (1, 86)</span>、
-              <span class="math">(x<sub>2</sub>, y<sub>2</sub>) = (2, 33)</span>。
-              代入一次多項式 <span class="math">f(x) = a<sub>0</sub> &oplus; a<sub>1</sub>x</span>，建立聯立方程：
+              沿用前面的兩個 Share：<span class="math">(<i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>) = (1, 86)</span>、
+              <span class="math">(<i>x</i><sub>2</sub>, <i>y</i><sub>2</sub>) = (2, 33)</span>。
+              代入一次多項式 <span class="math"><i>f</i>(<i>x</i>) = <i>a</i><sub>0</sub> &oplus; <i>a</i><sub>1</sub><i>x</i></span>，建立聯立方程：
             </p>
 
             <div class="formula rise">
-              <span class="formula__label">聯立方程 → 增廣矩陣 [V | y]</span>
+              <span class="formula__label">聯立方程 → 增廣矩陣 [<i>V</i> | <i>y</i>]</span>
               <span class="math" style="font-size: 0.92em; line-height: 1.7;">
-                f(1) = a<sub>0</sub> &oplus; 1&middot;a<sub>1</sub> = 86<br />
-                f(2) = a<sub>0</sub> &oplus; 2&middot;a<sub>1</sub> = 33<br />
+                <i>f</i>(1) = <i>a</i><sub>0</sub> &oplus; 1&middot;<i>a</i><sub>1</sub> = 86<br />
+                <i>f</i>(2) = <i>a</i><sub>0</sub> &oplus; 2&middot;<i>a</i><sub>1</sub> = 33<br />
                 <span class="dl-agg-row">
                   <span class="dl6-big">&rArr;</span>
                   <span class="dl-mat dl-mat--brackets dl-mat--agg">
@@ -1053,8 +1053,8 @@
               <div class="chip chip--brand">前向消去列運算</div>
               <p class="card__text" style="margin-top: var(--sp-sm);">
                 第 1 列第 1 欄主元為 <span class="math">1</span>，消去倍率
-                <span class="math">m = 1 / 1 = 1</span>：<br />
-                <span class="math">R<sub>2</sub> &larr; R<sub>2</sub> &oplus; (1 &times; R<sub>1</sub>) = R<sub>2</sub> &oplus; R<sub>1</sub></span>
+                <span class="math"><i>m</i> = 1 / 1 = 1</span>：<br />
+                <span class="math"><i>R</i><sub>2</sub> &larr; <i>R</i><sub>2</sub> &oplus; (1 &times; <i>R</i><sub>1</sub>) = <i>R</i><sub>2</sub> &oplus; <i>R</i><sub>1</sub></span>
               </p>
             </div>
           </div>
@@ -1085,7 +1085,7 @@
 
 
             <p class="callout callout--quiet rise">
-              在 <span class="math">GF(2<sup>8</sup>)</span> 中，加減法皆為逐位元 XOR（無進位、無借位）。
+              在 <span class="math"><span class="op">GF</span>(2<sup>8</sup>)</span> 中，加減法皆為逐位元 XOR（無進位、無借位）。
               化為上三角後，即可從最後一列開始反向代入求解。
             </p>
           </div>
@@ -1199,23 +1199,23 @@
                   </span>
                   <span class="dl-mat__cell">&rArr;</span>
                   <span class="dl-agg-eq">
-                    a<sub>0</sub> &oplus; a<sub>1</sub> = 86<br />
-                    3 &times; a<sub>1</sub> = 119
+                    <i>a</i><sub>0</sub> &oplus; <i>a</i><sub>1</sub> = 86<br />
+                    3 &times; <i>a</i><sub>1</sub> = 119
                   </span>
                 </span>
               </span>
             </div>
 
             <div class="card card--spot rise">
-              <div class="chip chip--brand">步驟 1 · 由第 2 列解出 a₁</div>
+              <div class="chip chip--brand">步驟 1 · 由第 2 列解出 <i>a</i>₁</div>
               <p class="card__text" style="margin-top: var(--sp-sm); font-size: 17.5px; line-height: 1.7;">
                 兩邊同乘乘法反元素 <span class="math">3<sup>−1</sup></span>。在
-                <span class="math">GF(2<sup>8</sup>)</span>（<code>0x11d</code>）下因
+                <span class="math"><span class="op">GF</span>(2<sup>8</sup>)</span>（<code>0x11d</code>）下因
                 <span class="math">3 &times; 244 = 1</span>，故 <span class="math">3<sup>−1</sup> = 244</span>：
               </p>
               <div class="formula rise" style="margin-top: var(--sp-sm); padding: 14px 20px;">
                 <span class="math" style="font-size: 23px; line-height: 1.65;">
-                  a<sub>1</sub> = 119 / 3 = 119 &times; 244<br />
+                  <i>a</i><sub>1</sub> = 119 / 3 = 119 &times; 244<br />
                   = EXP[(LOG[119] &minus; LOG[3] + 255) % 255] = <strong>45</strong>
                 </span>
               </div>
@@ -1224,14 +1224,14 @@
 
           <div class="stack">
             <div class="card rise">
-              <div class="chip chip--dark">步驟 2 · 將 a₁ = 45 代回第 1 列求 a₀</div>
+              <div class="chip chip--dark">步驟 2 · 將 <i>a</i>₁ = 45 代回第 1 列求 <i>a</i>₀</div>
               <p class="card__text" style="margin-top: var(--sp-sm); font-size: 17.5px; line-height: 1.7;">
-                由第 1 列方程式 <span class="math">a<sub>0</sub> &oplus; (1 &times; a<sub>1</sub>) = 86</span>，
+                由第 1 列方程式 <span class="math"><i>a</i><sub>0</sub> &oplus; (1 &times; <i>a</i><sub>1</sub>) = 86</span>，
                 在有限體中移項等同 XOR：
               </p>
               <div class="formula rise" style="margin-top: var(--sp-sm); padding: 16px 22px;">
                 <span class="math" style="font-size: 24px; line-height: 1.75;">
-                  a<sub>0</sub> = 86 &oplus; a<sub>1</sub> = 86 &oplus; 45<br />
+                  <i>a</i><sub>0</sub> = 86 &oplus; <i>a</i><sub>1</sub> = 86 &oplus; 45<br />
                   &nbsp;&nbsp;= (01010110)<sub>2</sub> &oplus; (00101101)<sub>2</sub><br />
                   &nbsp;&nbsp;= (01111011)<sub>2</sub> = <strong>123</strong>
                 </span>
@@ -1240,7 +1240,7 @@
 
             <p class="callout callout--ok rise" style="font-size: 17px; line-height: 1.65;">
               已一次解出整條多項式的全部係數：<br />
-              <strong>f(x) = 123 &oplus; 45x</strong>（常數項秘密 <span class="math">a<sub>0</sub> = 123</span>）
+              <strong><i>f</i>(<i>x</i>) = 123 &oplus; 45<i>x</i></strong>（常數項秘密 <span class="math"><i>a</i><sub>0</sub> = 123</span>）
             </p>
           </div>
         </div>
@@ -1334,18 +1334,18 @@
       <section class="slide" aria-roledescription="slide" aria-label="高斯消去法：代回 Share 驗算">
         <header class="slide__head">
           <p class="eyebrow rise">5-10 · 數值演算（三）</p>
-          <h2 class="h2 rise">代回原本兩個 Share 驗算，並推廣到 k 階</h2>
+          <h2 class="h2 rise">代回原本兩個 Share 驗算，並推廣到 <i>k</i> 階</h2>
         </header>
 
         <div class="slide__body grid-2">
           <div class="stack">
             <div class="formula formula--accent rise" style="padding: 20px 26px;">
-              <span class="formula__label">代回原多項式 f(x) = 123 &oplus; 45x 驗算</span>
+              <span class="formula__label">代回原多項式 <i>f</i>(<i>x</i>) = 123 &oplus; 45<i>x</i> 驗算</span>
               <span class="math" style="font-size: 23px; line-height: 1.8;">
-                <strong>f(1)</strong> = 123 &oplus; (45 &times; 1) = 123 &oplus; 45<br />
+                <strong><i>f</i>(1)</strong> = 123 &oplus; (45 &times; 1) = 123 &oplus; 45<br />
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (01111011)<sub>2</sub> &oplus; (00101101)<sub>2</sub> = (01010110)<sub>2</sub> = <strong>86</strong><br />
                 <strong>45 &times; 2</strong> = (00101101)<sub>2</sub> &laquo; 1 = (01011010)<sub>2</sub> = 90<br />
-                <strong>f(2)</strong> = 123 &oplus; 90<br />
+                <strong><i>f</i>(2)</strong> = 123 &oplus; 90<br />
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (01111011)<sub>2</sub> &oplus; (01011010)<sub>2</sub> = (00100001)<sub>2</sub> = <strong>33</strong>
               </span>
             </div>
@@ -1354,17 +1354,17 @@
           <div class="stack">
             <p class="callout callout--ok rise" style="font-size: 17.5px; line-height: 1.75;">
               <strong>驗算完全相符</strong>：<br />
-              計算出的 <span class="math">f(1) = 86</span>、<span class="math">f(2) = 33</span>
+              計算出的 <span class="math"><i>f</i>(1) = 86</span>、<span class="math"><i>f</i>(2) = 33</span>
               與收到的兩份 Share <span class="math">(1, 86)</span>、<span class="math">(2, 33)</span> 完全一致，
               確認秘密常數項為 <strong>123</strong>。
             </p>
 
             <div class="card rise">
-              <div class="chip chip--dark">推廣到一般 (k, n) 門檻</div>
+              <div class="chip chip--dark">推廣到一般 (<i>k</i>, <i>n</i>) 門檻</div>
               <p class="card__text" style="margin-top: var(--sp-sm); font-size: 17px; line-height: 1.75;">
-                當門檻 <span class="math">k</span> 更大時，對下方第 <span class="math">j</span> 列皆以倍率
-                <span class="math">m = V<sub>j,i</sub> / V<sub>i,i</sub></span> 執行列運算
-                <span class="math">R<sub>j</sub> &larr; R<sub>j</sub> &oplus; mR<sub>i</sub></span> 消去，
+                當門檻 <span class="math"><i>k</i></span> 更大時，對下方第 <span class="math"><i>j</i></span> 列皆以倍率
+                <span class="math"><i>m</i> = <i>V</i><sub><i>j</i>,<i>i</i></sub> / <i>V</i><sub><i>i</i>,<i>i</i></sub></span> 執行列運算
+                <span class="math"><i>R</i><sub><i>j</i></sub> &larr; <i>R</i><sub><i>j</i></sub> &oplus; <i>mR</i><sub><i>i</i></sub></span> 消去，
                 化為上三角矩陣後再由下而上逐列回代即可。
               </p>
             </div>
@@ -1382,28 +1382,28 @@
         <div class="slide__body grid-3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch;">
           <div class="card card--spot rise">
             <div class="chip chip--brand">拉格朗日插值法</div>
-            <h3 class="card__title" style="margin-top: var(--sp-sm);">O(k<sup>2</sup>) · 套公式取模</h3>
+            <h3 class="card__title" style="margin-top: var(--sp-sm);">O(<i>k</i><sup>2</sup>) · 套公式取模</h3>
             <p class="card__text">
               <strong>優點</strong>：不解聯立、程式極簡、無須存矩陣，實務與影像還原首選。<br />
-              <strong>缺點</strong>：若不預存權重，大量像素時會有重複計算 <span class="math">&ell;<sub>i</sub>(0)</span> 的問題。
+              <strong>缺點</strong>：若不預存權重，大量像素時會有重複計算 <span class="math"><i>&ell;</i><sub><i>i</i></sub>(0)</span> 的問題。
             </p>
           </div>
 
           <div class="card rise">
             <div class="chip chip--dark">行列式（克拉瑪公式）</div>
-            <h3 class="card__title" style="margin-top: var(--sp-sm);">O(k!) / O(k<sup>3</sup>) · 直求 a<sub>0</sub></h3>
+            <h3 class="card__title" style="margin-top: var(--sp-sm);">O(<i>k</i>!) / O(<i>k</i><sup>3</sup>) · 直求 <i>a</i><sub>0</sub></h3>
             <p class="card__text">
-              <strong>優點</strong>：只算第一行替換後的行列式比值，不用解出其他係數，<span class="math">k</span> 很小時好手算。<br />
-              <strong>缺點</strong>：<span class="math">k</span> 變大時行列式展開計算量暴增，不適合大門檻程式實作。
+              <strong>優點</strong>：只算第一行替換後的行列式比值，不用解出其他係數，<span class="math"><i>k</i></span> 很小時好手算。<br />
+              <strong>缺點</strong>：<span class="math"><i>k</i></span> 變大時行列式展開計算量暴增，不適合大門檻程式實作。
             </p>
           </div>
 
           <div class="card rise">
             <div class="chip chip--dark">高斯消去法</div>
-            <h3 class="card__title" style="margin-top: var(--sp-sm);">O(k<sup>3</sup>) · 解全係數</h3>
+            <h3 class="card__title" style="margin-top: var(--sp-sm);">O(<i>k</i><sup>3</sup>) · 解全係數</h3>
             <p class="card__text">
-              <strong>優點</strong>：線性代數標準解法，能一次求得完整多項式的所有係數 <span class="math">a<sub>0</sub>…a<sub>k-1</sub></span>。<br />
-              <strong>缺點</strong>：時間複雜度高、回代步驟繁瑣，只求秘密 <span class="math">f(0)</span> 時成本過高。
+              <strong>優點</strong>：線性代數標準解法，能一次求得完整多項式的所有係數 <span class="math"><i>a</i><sub>0</sub>…<i>a</i><sub><i>k</i>−1</sub></span>。<br />
+              <strong>缺點</strong>：時間複雜度高、回代步驟繁瑣，只求秘密 <span class="math"><i>f</i>(0)</span> 時成本過高。
             </p>
           </div>
         </div>

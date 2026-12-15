@@ -17,7 +17,7 @@
           <h1 class="h1 rise">實作機密影像分享</h1>
           <p class="lede rise">
             把每個像素的 R、G、B 分別藏進多項式，<br />
-            再拆成 n 張看起來只是雜訊的分享影像。
+            再拆成 <i>n</i> 張看起來只是雜訊的分享影像。
           </p>
           <div class="cover__meta rise">
             <span class="tag tag--dark">CH. 06</span>
@@ -41,15 +41,15 @@
             <div class="formula rise">
               <span class="formula__label">每個像素</span>
               <span class="math">
-                pixel = (<span class="term-secret">R</span>, <span class="term-secret">G</span>,
-                <span class="term-secret">B</span>)
+                <span class="op">pixel</span> = (<span class="term-secret"><i>R</i></span>, <span class="term-secret"><i>G</i></span>,
+                <span class="term-secret"><i>B</i></span>)
               </span>
             </div>
 
             <p class="body-text rise">
               程式逐像素讀取彩色影像，把 <strong>R、G、B 三個通道</strong>的數值分別抽出來；
               每個值都落在 0–255，都可以當成一條多項式的常數項
-              <span class="math">a<sub>0</sub></span>。
+              <span class="math"><i>a</i><sub>0</sub></span>。
             </p>
 
             <ul class="chips rise">
@@ -59,9 +59,9 @@
             </ul>
 
             <p class="callout rise">
-              <strong>為什麼是 <span class="math">GF(2<sup>8</sup>)</span>？</strong><br />
-              通道值共 256 種，但 256 不是質數、沒有 <span class="math">GF(256)</span>；
-              所以改用 <span class="math">GF(2<sup>8</sup>)</span>：加減用 XOR，乘除查表完成。
+              <strong>為什麼是 <span class="math"><span class="op">GF</span>(2<sup>8</sup>)</span>？</strong><br />
+              通道值共 256 種，但 256 不是質數、沒有 <span class="math"><span class="op">GF</span>(256)</span>；
+              所以改用 <span class="math"><span class="op">GF</span>(2<sup>8</sup>)</span>：加減用 XOR，乘除查表完成。
             </p>
           </div>
 
@@ -135,7 +135,7 @@
       <section class="slide" aria-roledescription="slide" aria-label="產生分享的流程">
         <header class="slide__head">
           <p class="eyebrow rise">6-2 · 產生流程</p>
-          <h2 class="h2 rise">從一張原圖，到 n 張分享影像</h2>
+          <h2 class="h2 rise">從一張原圖，到 <i>n</i> 張分享影像</h2>
         </header>
 
         <div class="slide__body stack">
@@ -198,25 +198,25 @@
 
               <rect class="flow__row" x="348" y="102" width="224" height="34" rx="8" />
               <text x="362" y="124">R 通道</text>
-              <text class="flow__label--r" x="560" y="124" text-anchor="end">S1-R · S2-R · …</text>
+              <text class="flow__label--r" x="560" y="124" text-anchor="end" font-style="italic">S1-R · S2-R · …</text>
 
               <rect class="flow__row" x="348" y="146" width="224" height="34" rx="8" />
               <text x="362" y="168">G 通道</text>
-              <text class="flow__label--g" x="560" y="168" text-anchor="end">S1-G · S2-G · …</text>
+              <text class="flow__label--g" x="560" y="168" text-anchor="end" font-style="italic">S1-G · S2-G · …</text>
 
               <rect class="flow__row" x="348" y="190" width="224" height="34" rx="8" />
               <text x="362" y="212">B 通道</text>
-              <text class="flow__label--b" x="560" y="212" text-anchor="end">S1-B · S2-B · …</text>
+              <text class="flow__label--b" x="560" y="212" text-anchor="end" font-style="italic">S1-B · S2-B · …</text>
 
               <text class="flow__sub" x="460" y="246" text-anchor="middle">
-                x = 1, 2, …, n → S1、S2、…、Sn
+                <tspan font-style="italic">x</tspan> = 1, 2, …, <tspan font-style="italic">n</tspan> → <tspan font-style="italic">S1</tspan>、<tspan font-style="italic">S2</tspan>、…、<tspan font-style="italic">Sn</tspan>
               </text>
 
               <!-- 匯入分享影像 -->
               <path class="flow__arrow" d="M590 150 C650 150 650 92 700 92" marker-end="url(#arrow6)" />
               <path class="flow__arrow flow__arrow--brand" d="M590 150 C650 150 650 208 700 208" marker-end="url(#arrow6-brand)" />
-              <text class="flow__sub" x="648" y="84" text-anchor="middle">S1 分量</text>
-              <text class="flow__sub" x="648" y="232" text-anchor="middle">S2 分量</text>
+              <text class="flow__sub" x="648" y="84" text-anchor="middle"><tspan font-style="italic">S1</tspan> 分量</text>
+              <text class="flow__sub" x="648" y="232" text-anchor="middle"><tspan font-style="italic">S2</tspan> 分量</text>
 
               <!-- 分享影像 -->
               <text class="flow__title" x="700" y="30">Shares（分享影像）</text>
@@ -224,13 +224,13 @@
               <rect class="flow__panel" x="700" y="42" width="200" height="100" rx="12" />
               <rect class="flow__hatch" x="708" y="50" width="34" height="34" rx="4" />
               <text class="flow__name" x="884" y="66" text-anchor="end">
-                S<tspan baseline-shift="sub" font-size="9">1</tspan>
+                <tspan font-style="italic">S</tspan><tspan baseline-shift="sub" font-size="9">1</tspan>
               </text>
 
               <rect class="flow__panel flow__panel--share" x="700" y="158" width="200" height="100" rx="12" />
               <rect class="flow__hatch" x="708" y="166" width="34" height="34" rx="4" />
               <text class="flow__name flow__name--brand" x="884" y="182" text-anchor="end">
-                S<tspan baseline-shift="sub" font-size="9">2</tspan>
+                <tspan font-style="italic">S</tspan><tspan baseline-shift="sub" font-size="9">2</tspan>
               </text>
 
               <rect class="flow__panel flow__panel--ghost" x="924" y="158" width="96" height="100" rx="12" />
@@ -244,9 +244,9 @@
 
           <ul class="chips rise">
             <li class="chip">1 · 逐像素取 R、G、B</li>
-            <li class="chip">2 · 建立 r−1 次多項式</li>
-            <li class="chip">3 · 代入 x = 1…n</li>
-            <li class="chip chip--brand">4 · 寫回 n 張 share</li>
+            <li class="chip">2 · 建立 <i>r</i>−1 次多項式</li>
+            <li class="chip">3 · 代入 <i>x</i> = 1…<i>n</i></li>
+            <li class="chip chip--brand">4 · 寫回 <i>n</i> 張 share</li>
           </ul>
         </div>
       </section>
@@ -260,7 +260,7 @@
 
         <div class="slide__body stack">
           <div class="formula formula--hero rise">
-            <span class="formula__label">c = R, G, B</span>
+            <span class="formula__label"><i>c</i> = R, G, B</span>
             <span class="math math--xl">
               <i>f</i><sub><i>c</i></sub>(<i>x</i>) =
               <span class="term-secret"><i>c</i></span>
@@ -273,34 +273,34 @@
           <div class="cards">
             <article class="card rise">
               <p class="card__index">01 · R 通道</p>
-              <h3 class="card__title"><span class="math math--sm"><i>a</i><sub>0</sub> = R</span></h3>
+              <h3 class="card__title"><span class="math math--sm"><i>a</i><sub>0</sub> = <i>R</i></span></h3>
               <p class="card__text">
-                代入 <span class="math">x = 1…n</span>，得到 S<sub>1</sub>-R、S<sub>2</sub>-R、…、S<sub>n</sub>-R。
+                代入 <span class="math"><i>x</i> = 1…<i>n</i></span>，得到 <i>S</i><sub>1</sub>-R、<i>S</i><sub>2</sub>-R、…、<i>S</i><sub><i>n</i></sub>-R。
               </p>
             </article>
 
             <article class="card rise">
               <p class="card__index">02 · G 通道</p>
-              <h3 class="card__title"><span class="math math--sm"><i>a</i><sub>0</sub> = G</span></h3>
+              <h3 class="card__title"><span class="math math--sm"><i>a</i><sub>0</sub> = <i>G</i></span></h3>
               <p class="card__text">
-                換一組亂數係數、同一組 <span class="math">x</span> 再算一次，就是 G 通道的 n 個分量。
+                換一組亂數係數、同一組 <span class="math"><i>x</i></span> 再算一次，就是 G 通道的 <i>n</i> 個分量。
               </p>
             </article>
 
             <article class="card rise">
               <p class="card__index">03 · B 通道</p>
-              <h3 class="card__title"><span class="math math--sm"><i>a</i><sub>0</sub> = B</span></h3>
+              <h3 class="card__title"><span class="math math--sm"><i>a</i><sub>0</sub> = <i>B</i></span></h3>
               <p class="card__text">
-                三條多項式互不相干；所有運算都在 <span class="math">GF(2<sup>8</sup>)</span> 裡完成。
+                三條多項式互不相干；所有運算都在 <span class="math"><span class="op">GF</span>(2<sup>8</sup>)</span> 裡完成。
               </p>
             </article>
           </div>
 
           <p class="callout rise">
-            <strong>同一組 x，三條多項式</strong><br />
-            把 <span class="math">x = i</span> 代入三個通道，就得到第 <span class="math">i</span> 張 share 的
-            <span class="math">(S<sub>i</sub>-R, S<sub>i</sub>-G, S<sub>i</sub>-B)</span>；
-            在硬體實作上，這一步就是 <span class="math">HW Encoding Matrix</span>。
+            <strong>同一組 <i>x</i>，三條多項式</strong><br />
+            把 <span class="math"><i>x</i> = <i>i</i></span> 代入三個通道，就得到第 <span class="math"><i>i</i></span> 張 share 的
+            <span class="math">(<i>S</i><sub><i>i</i></sub>-R, <i>S</i><sub><i>i</i></sub>-G, <i>S</i><sub><i>i</i></sub>-B)</span>；
+            在硬體實作上，這一步就是 <span class="math"><span class="op">HW Encoding Matrix</span></span>。
           </p>
         </div>
       </section>
@@ -315,26 +315,26 @@
         <div class="slide__body grid-2">
           <div class="stack">
             <p class="body-text rise">
-              每個像素位置算出的值 <span class="math">y<sub>i</sub></span>，寫回第
-              <span class="math">i</span> 張 share 的同一個位置；三個通道都寫完，
+              每個像素位置算出的值 <span class="math"><i>y</i><sub><i>i</i></sub></span>，寫回第
+              <span class="math"><i>i</i></span> 張 share 的同一個位置；三個通道都寫完，
               就得到一張完整的分享影像。
             </p>
 
             <ul class="chips rise">
-              <li class="chip">S1 = { S1-R, S1-G, S1-B }</li>
-              <li class="chip">S2 = { S2-R, S2-G, S2-B }</li>
-              <li class="chip chip--brand">… Sn</li>
+              <li class="chip"><i>S</i>1 = { <i>S</i>1-R, <i>S</i>1-G, <i>S</i>1-B }</li>
+              <li class="chip"><i>S</i>2 = { <i>S</i>2-R, <i>S</i>2-G, <i>S</i>2-B }</li>
+              <li class="chip chip--brand">… <i>S</i>n</li>
             </ul>
 
             <p class="callout callout--secret rise">
-              <strong>少於 r 張：什麼都看不出來</strong><br />
-              係數 <span class="math">a<sub>1</sub> … a<sub>r−1</sub></span> 是亂數，
+              <strong>少於 <i>r</i> 張：什麼都看不出來</strong><br />
+              係數 <span class="math"><i>a</i><sub>1</sub> … <i>a</i><sub><i>r</i>−1</sub></span> 是亂數，
               單張 share 的每個像素都均勻分布在 0 到 255 之間。
             </p>
 
             <p class="callout callout--ok rise">
-              <strong>任 r 張：原圖就能回來</strong><br />
-              湊到 r 個點即可解出多項式，取回常數項 <span class="math">a<sub>0</sub></span>，
+              <strong>任 <i>r</i> 張：原圖就能回來</strong><br />
+              湊到 <i>r</i> 個點即可解出多項式，取回常數項 <span class="math"><i>a</i><sub>0</sub></span>，
               也就是該通道的原始值。
             </p>
           </div>
@@ -370,24 +370,24 @@
               <rect class="noise__fill" x="36" y="24" width="348" height="62" rx="8" />
               <rect class="noise__hatch" x="40" y="28" width="26" height="26" rx="4" />
               <text class="noise__name" x="380" y="48" text-anchor="end">
-                S<tspan baseline-shift="sub" font-size="9">1</tspan>
+                <tspan font-style="italic">S</tspan><tspan baseline-shift="sub" font-size="9">1</tspan>
               </text>
 
               <rect class="noise__frame noise__frame--brand" x="30" y="112" width="360" height="74" rx="12" />
               <rect class="noise__fill" x="36" y="118" width="348" height="62" rx="8" />
               <rect class="noise__hatch" x="40" y="122" width="26" height="26" rx="4" />
               <text class="noise__name noise__name--brand" x="380" y="142" text-anchor="end">
-                S<tspan baseline-shift="sub" font-size="9">2</tspan>
+                <tspan font-style="italic">S</tspan><tspan baseline-shift="sub" font-size="9">2</tspan>
               </text>
 
               <rect class="noise__frame noise__frame--ghost" x="30" y="206" width="360" height="74" rx="12" />
               <rect class="noise__fill" x="36" y="212" width="348" height="62" rx="8" opacity="0.45" />
               <rect class="noise__hatch" x="40" y="216" width="26" height="26" rx="4" opacity="0.45" />
               <text class="noise__name noise__name--ghost" x="380" y="236" text-anchor="end">
-                S<tspan baseline-shift="sub" font-size="9">n</tspan>
+                <tspan font-style="italic">S</tspan><tspan baseline-shift="sub" font-size="9">n</tspan>
               </text>
             </svg>
-            <figcaption>每一張都像雜訊；湊滿 r 張，才能把原圖算回來</figcaption>
+            <figcaption>每一張都像雜訊；湊滿 <i>r</i> 張，才能把原圖算回來</figcaption>
           </figure>
         </div>
       </section>
@@ -422,17 +422,17 @@
 
             <article class="card rise">
               <p class="card__index">03</p>
-              <h3 class="card__title">任 r 張才是門檻</h3>
+              <h3 class="card__title">任 <i>r</i> 張才是門檻</h3>
               <p class="card__text">
-                少於 r 張只是雜訊；湊滿 r 張才能解出多項式，與藏在
-                <span class="math">a<sub>0</sub></span> 的像素值。
+                少於 <i>r</i> 張只是雜訊；湊滿 <i>r</i> 張才能解出多項式，與藏在
+                <span class="math"><i>a</i><sub>0</sub></span> 的像素值。
               </p>
             </article>
           </div>
 
           <p class="callout callout--quiet rise">
             <strong>核心還原法</strong> —— 用拉格朗日插值或行列式（克拉瑪公式），
-            從 r 張 share 取回 <span class="math">a<sub>0</sub></span>，把整張原圖無損重建。
+            從 <i>r</i> 張 share 取回 <span class="math"><i>a</i><sub>0</sub></span>，把整張原圖無損重建。
           </p>
         </div>
       </section>
