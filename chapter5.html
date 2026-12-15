@@ -1339,14 +1339,21 @@
 
         <div class="slide__body grid-2">
           <div class="stack">
-            <div class="formula formula--accent rise" style="padding: 20px 26px;">
+            <div class="formula formula--accent vf-formula rise">
               <span class="formula__label">代回原多項式 <i>f</i>(<i>x</i>) = 123 &oplus; 45<i>x</i> 驗算</span>
-              <span class="math" style="font-size: 23px; line-height: 1.8;">
-                <strong><i>f</i>(1)</strong> = 123 &oplus; (45 &times; 1) = 123 &oplus; 45<br />
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (01111011)<sub>2</sub> &oplus; (00101101)<sub>2</sub> = (01010110)<sub>2</sub> = <strong>86</strong><br />
-                <strong>45 &times; 2</strong> = (00101101)<sub>2</sub> &laquo; 1 = (01011010)<sub>2</sub> = 90<br />
-                <strong><i>f</i>(2)</strong> = 123 &oplus; 90<br />
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (01111011)<sub>2</sub> &oplus; (01011010)<sub>2</sub> = (00100001)<sub>2</sub> = <strong>33</strong>
+              <span class="math vf-math">
+                <span class="vf-block">
+                  <span class="vf-row"><strong><i>f</i>(1)</strong> = 123 &oplus; (45 &times; 1) = 123 &oplus; 45</span>
+                  <span class="vf-row vf-row--step">= (01111011)<sub>2</sub> &oplus; (00101101)<sub>2</sub></span>
+                  <span class="vf-row vf-row--step">= (01010110)<sub>2</sub> = <strong>86</strong></span>
+                </span>
+
+                <span class="vf-block">
+                  <span class="vf-row vf-row--pre"><span class="vf-note">先算</span> <strong>45 &times; 2</strong> = (00101101)<sub>2</sub> &laquo; 1 = (01011010)<sub>2</sub> = 90</span>
+                  <span class="vf-row"><strong><i>f</i>(2)</strong> = 123 &oplus; 90</span>
+                  <span class="vf-row vf-row--step">= (01111011)<sub>2</sub> &oplus; (01011010)<sub>2</sub></span>
+                  <span class="vf-row vf-row--step">= (00100001)<sub>2</sub> = <strong>33</strong></span>
+                </span>
               </span>
             </div>
           </div>
@@ -1370,6 +1377,68 @@
             </div>
           </div>
         </div>
+
+        <!-- 這一頁自己的樣式：驗算算式直排（.vf-*）；顏色一律用 :root 的變數 -->
+        <style>
+          /* label 改為獨立一行、算式吃滿整個左欄，避免長二進位行被迫折斷 */
+          .vf-formula {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+            padding: 18px 24px;
+          }
+
+          .vf-formula .formula__label {
+            line-height: 1.4;
+          }
+
+          .vf-math {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 21px;
+            line-height: 1.55;
+            font-variant-numeric: tabular-nums;
+          }
+
+          .vf-block {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding-left: 12px;
+            border-left: 2px solid var(--line-2);
+          }
+
+          .vf-row {
+            white-space: nowrap;
+          }
+
+          /* 等號續行：縮排在「=」下方，讓整段算式視覺上是同一條式子 */
+          .vf-row--step {
+            padding-left: 1.45em;
+            color: var(--ink-700);
+          }
+
+          /* 前置計算（例如 45 × 2）：淡色＋小標籤，與 f(1)、f(2) 主行區分 */
+          .vf-row--pre {
+            margin-bottom: 2px;
+            color: var(--ink-500);
+          }
+
+          .vf-note {
+            display: inline-block;
+            margin-right: 2px;
+            padding: 0 0.4em;
+            border-radius: 6px;
+            background: var(--brand-soft);
+            font-family: var(--font-sans);
+            font-size: 0.6em;
+            font-weight: 700;
+            line-height: 1.5;
+            vertical-align: 0.15em;
+            color: var(--brand-600);
+          }
+        </style>
       </section>
 
       <!-- 12 ─ 總結：三種方法優缺點比較 ===================================== -->
