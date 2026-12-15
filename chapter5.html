@@ -305,22 +305,28 @@
               <span class="formula__label">矩陣表示</span>
               <span class="math">
                 <span class="dl6-mat">
-                  <span class="dl6-col">
-                    1 &nbsp; <i class="dl6-var">x</i><sub>1</sub> &nbsp; <i class="dl6-var">x</i><sub>1</sub><sup>2</sup><br />
-                    1 &nbsp; <i class="dl6-var">x</i><sub>2</sub> &nbsp; <i class="dl6-var">x</i><sub>2</sub><sup>2</sup><br />
-                    1 &nbsp; <i class="dl6-var">x</i><sub>3</sub> &nbsp; <i class="dl6-var">x</i><sub>3</sub><sup>2</sup>
+                  <span class="dl-mat dl-mat--brackets dl-mat--cols3">
+                    <span class="dl-mat__cell">1</span>
+                    <span class="dl-mat__cell"><i class="dl6-var">x</i><sub>1</sub></span>
+                    <span class="dl-mat__cell"><i class="dl6-var">x</i><sub>1</sub><sup>2</sup></span>
+                    <span class="dl-mat__cell">1</span>
+                    <span class="dl-mat__cell"><i class="dl6-var">x</i><sub>2</sub></span>
+                    <span class="dl-mat__cell"><i class="dl6-var">x</i><sub>2</sub><sup>2</sup></span>
+                    <span class="dl-mat__cell">1</span>
+                    <span class="dl-mat__cell"><i class="dl6-var">x</i><sub>3</sub></span>
+                    <span class="dl-mat__cell"><i class="dl6-var">x</i><sub>3</sub><sup>2</sup></span>
                   </span>
                   <span class="dl6-big">&times;</span>
-                  <span class="dl6-col">
-                    <i class="dl6-var">a</i><sub>0</sub><br />
-                    <i class="dl6-var">a</i><sub>1</sub><br />
-                    <i class="dl6-var">a</i><sub>2</sub>
+                  <span class="dl-mat dl-mat--brackets dl-mat--col1">
+                    <span class="dl-mat__cell"><i class="dl6-var">a</i><sub>0</sub></span>
+                    <span class="dl-mat__cell"><i class="dl6-var">a</i><sub>1</sub></span>
+                    <span class="dl-mat__cell"><i class="dl6-var">a</i><sub>2</sub></span>
                   </span>
                   <span class="dl6-big">=</span>
-                  <span class="dl6-col">
-                    <i class="dl6-var">y</i><sub>1</sub><br />
-                    <i class="dl6-var">y</i><sub>2</sub><br />
-                    <i class="dl6-var">y</i><sub>3</sub>
+                  <span class="dl-mat dl-mat--brackets dl-mat--col1">
+                    <span class="dl-mat__cell"><i class="dl6-var">y</i><sub>1</sub></span>
+                    <span class="dl-mat__cell"><i class="dl6-var">y</i><sub>2</sub></span>
+                    <span class="dl-mat__cell"><i class="dl6-var">y</i><sub>3</sub></span>
                   </span>
                 </span>
               </span>
@@ -332,13 +338,17 @@
               <span class="formula__label">取係數矩陣的行列式</span>
               <span class="math dl-det dl-det--hero">
                 <span class="dl-det__label"><i>Δ</i> =</span>
-                <span class="dl-det__bar">|</span>
-                <span class="dl-det__grid">
-                  1 &nbsp; x<sub>1</sub> &nbsp; x<sub>1</sub><sup>2</sup><br />
-                  1 &nbsp; x<sub>2</sub> &nbsp; x<sub>2</sub><sup>2</sup><br />
-                  1 &nbsp; x<sub>3</sub> &nbsp; x<sub>3</sub><sup>2</sup>
+                <span class="dl-mat dl-mat--det dl-mat--cols3">
+                  <span class="dl-mat__cell">1</span>
+                  <span class="dl-mat__cell">x<sub>1</sub></span>
+                  <span class="dl-mat__cell">x<sub>1</sub><sup>2</sup></span>
+                  <span class="dl-mat__cell">1</span>
+                  <span class="dl-mat__cell">x<sub>2</sub></span>
+                  <span class="dl-mat__cell">x<sub>2</sub><sup>2</sup></span>
+                  <span class="dl-mat__cell">1</span>
+                  <span class="dl-mat__cell">x<sub>3</sub></span>
+                  <span class="dl-mat__cell">x<sub>3</sub><sup>2</sup></span>
                 </span>
-                <span class="dl-det__bar">|</span>
               </span>
             </div>
 
@@ -357,11 +367,11 @@
           </div>
         </div>
 
-        <!-- 這一頁自己的樣式：行列式排版（.dl-det*）；顏色一律用 :root 的變數 -->
+        <!-- 這一頁自己的樣式：行列式排版（.dl-det*）與矩陣排版（.dl-mat*）；顏色一律用 :root 的變數 -->
         <style>
           .dl-det {
             display: inline-flex;
-            align-items: stretch;
+            align-items: center;
             gap: 6px;
             font-size: 20px;
             line-height: 1.5;
@@ -375,39 +385,78 @@
             align-self: center;
           }
 
-          .dl-det__bar {
-            font-size: 1.9em;
-            line-height: 1;
-            font-weight: 300;
-            color: var(--ink-500);
-          }
-
-          .dl-det__grid {
-            text-align: left;
-            white-space: nowrap;
-          }
-
-          /* 矩陣表示：三欄並排，用等寬字型讓 x₁、x₂、x₃ 上下對齊 */
-          .dl6-mat {
-            display: inline-flex;
+          /* 矩陣／行列式本體：CSS Grid，欄位對齊、行列式直線自動等高。
+             左右兩條直線用 border 畫在整個 grid 上，不會像文字「|」只有一行高。 */
+          .dl-mat {
+            display: inline-grid;
+            grid-auto-flow: row;
+            justify-items: center;
             align-items: center;
-            gap: 14px;
+            column-gap: 0.55em;
+            row-gap: 0.35em;
+            padding: 0.15em 0.45em;
+            line-height: 1.25;
           }
 
-          .dl6-col {
-            font-family: var(--font-mono);
-            font-size: 17px;
-            line-height: 1.7;
-            text-align: center;
+          /* 行列式：左右各一條直線（|A|） */
+          .dl-mat--det {
+            border-left: 1.5px solid var(--ink-700);
+            border-right: 1.5px solid var(--ink-700);
+          }
+
+          /* 矩陣：左右用 CSS 畫真實的方括號（┌ └ ┐ ┘ 形狀），絕對定位不佔 grid 欄位 */
+          .dl-mat--brackets {
+            position: relative;
+            padding: 0.18em 0.8em;
+          }
+
+          .dl-mat--brackets::before,
+          .dl-mat--brackets::after {
+            content: "";
+            position: absolute;
+            top: 0.18em;
+            bottom: 0.18em;
+            width: 0.34em;
+            border: 1.5px solid var(--ink-700);
+          }
+
+          .dl-mat--brackets::before {
+            left: 0.2em;
+            border-right: none;
+          }
+
+          .dl-mat--brackets::after {
+            right: 0.2em;
+            border-left: none;
+          }
+
+          /* 3 欄（k = 3 的凡德蒙矩陣）與單欄向量 */
+          .dl-mat--cols3 {
+            grid-template-columns: repeat(3, auto);
+          }
+
+          .dl-mat--col1 {
+            grid-template-columns: auto;
+          }
+
+          .dl-mat__cell {
             white-space: nowrap;
+            font-variant-numeric: tabular-nums;
           }
 
-          /* 未知數與 y 維持數學斜體（.math 的襯線斜體），只有數字用等寬字型對齊 */
-          .dl6-col sub,
-          .dl6-col sup {
+          .dl-mat__cell sub,
+          .dl-mat__cell sup {
             font-size: 0.68em;
           }
 
+          /* 矩陣表示：三個矩陣並排 */
+          .dl6-mat {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+          }
+
+          /* 未知數與 y 維持數學斜體（.math 的襯線斜體），只有數字用等寬字型對齊 */
           .dl6-var {
             font-family: var(--font-serif);
             font-style: italic;
@@ -473,13 +522,17 @@
                 <p class="dl__name">y 取代 <span class="dl__hl dl__hl--a0">a<sub>0</sub> 欄</span></p>
                 <span class="math dl-det">
                   <span class="dl-det__label"><i>Δ</i><sub>0</sub> =</span>
-                  <span class="dl-det__bar">|</span>
-                  <span class="dl-det__grid">
-                    <span class="dl-det__cell">y<sub>1</sub></span> &nbsp; x<sub>1</sub> &nbsp; x<sub>1</sub><sup>2</sup><br />
-                    <span class="dl-det__cell">y<sub>2</sub></span> &nbsp; x<sub>2</sub> &nbsp; x<sub>2</sub><sup>2</sup><br />
-                    <span class="dl-det__cell">y<sub>3</sub></span> &nbsp; x<sub>3</sub> &nbsp; x<sub>3</sub><sup>2</sup>
+                  <span class="dl-mat dl-mat--det dl-mat--cols3">
+                    <span class="dl-det__cell dl-mat__cell">y<sub>1</sub></span>
+                    <span class="dl-mat__cell">x<sub>1</sub></span>
+                    <span class="dl-mat__cell">x<sub>1</sub><sup>2</sup></span>
+                    <span class="dl-det__cell dl-mat__cell">y<sub>2</sub></span>
+                    <span class="dl-mat__cell">x<sub>2</sub></span>
+                    <span class="dl-mat__cell">x<sub>2</sub><sup>2</sup></span>
+                    <span class="dl-det__cell dl-mat__cell">y<sub>3</sub></span>
+                    <span class="dl-mat__cell">x<sub>3</sub></span>
+                    <span class="dl-mat__cell">x<sub>3</sub><sup>2</sup></span>
                   </span>
-                  <span class="dl-det__bar">|</span>
                 </span>
               </div>
 
@@ -487,13 +540,17 @@
                 <p class="dl__name">y 取代 <span class="dl__hl dl__hl--a1">a<sub>1</sub> 欄</span></p>
                 <span class="math dl-det">
                   <span class="dl-det__label"><i>Δ</i><sub>1</sub> =</span>
-                  <span class="dl-det__bar">|</span>
-                  <span class="dl-det__grid">
-                    1 &nbsp; <span class="dl-det__cell">y<sub>1</sub></span> &nbsp; x<sub>1</sub><sup>2</sup><br />
-                    1 &nbsp; <span class="dl-det__cell">y<sub>2</sub></span> &nbsp; x<sub>2</sub><sup>2</sup><br />
-                    1 &nbsp; <span class="dl-det__cell">y<sub>3</sub></span> &nbsp; x<sub>3</sub><sup>2</sup>
+                  <span class="dl-mat dl-mat--det dl-mat--cols3">
+                    <span class="dl-mat__cell">1</span>
+                    <span class="dl-det__cell dl-mat__cell">y<sub>1</sub></span>
+                    <span class="dl-mat__cell">x<sub>1</sub><sup>2</sup></span>
+                    <span class="dl-mat__cell">1</span>
+                    <span class="dl-det__cell dl-mat__cell">y<sub>2</sub></span>
+                    <span class="dl-mat__cell">x<sub>2</sub><sup>2</sup></span>
+                    <span class="dl-mat__cell">1</span>
+                    <span class="dl-det__cell dl-mat__cell">y<sub>3</sub></span>
+                    <span class="dl-mat__cell">x<sub>3</sub><sup>2</sup></span>
                   </span>
-                  <span class="dl-det__bar">|</span>
                 </span>
               </div>
 
@@ -501,13 +558,17 @@
                 <p class="dl__name">y 取代 <span class="dl__hl dl__hl--a2">a<sub>2</sub> 欄</span></p>
                 <span class="math dl-det">
                   <span class="dl-det__label"><i>Δ</i><sub>2</sub> =</span>
-                  <span class="dl-det__bar">|</span>
-                  <span class="dl-det__grid">
-                    1 &nbsp; x<sub>1</sub> &nbsp; <span class="dl-det__cell">y<sub>1</sub></span><br />
-                    1 &nbsp; x<sub>2</sub> &nbsp; <span class="dl-det__cell">y<sub>2</sub></span><br />
-                    1 &nbsp; x<sub>3</sub> &nbsp; <span class="dl-det__cell">y<sub>3</sub></span>
+                  <span class="dl-mat dl-mat--det dl-mat--cols3">
+                    <span class="dl-mat__cell">1</span>
+                    <span class="dl-mat__cell">x<sub>1</sub></span>
+                    <span class="dl-det__cell dl-mat__cell">y<sub>1</sub></span>
+                    <span class="dl-mat__cell">1</span>
+                    <span class="dl-mat__cell">x<sub>2</sub></span>
+                    <span class="dl-det__cell dl-mat__cell">y<sub>2</sub></span>
+                    <span class="dl-mat__cell">1</span>
+                    <span class="dl-mat__cell">x<sub>3</sub></span>
+                    <span class="dl-det__cell dl-mat__cell">y<sub>3</sub></span>
                   </span>
-                  <span class="dl-det__bar">|</span>
                 </span>
               </div>
             </div>
@@ -653,7 +714,7 @@
           /* 行列式排版：左右兩條直線＋置中的格線（與第 6 頁同一組名稱） */
           .dl-det {
             display: inline-flex;
-            align-items: stretch;
+            align-items: center;
             gap: 6px;
             font-size: 20px;
             line-height: 1.6;
@@ -664,21 +725,41 @@
             white-space: nowrap;
           }
 
-          .dl-det__bar {
-            font-size: 1.9em;
-            line-height: 1;
-            font-weight: 300;
-            color: var(--ink-500);
+          /* 矩陣／行列式本體：CSS Grid，欄位對齊、行列式直線自動等高
+             （與第 6 頁同一組 .dl-mat* 名稱，樣式一字不差） */
+          .dl-mat {
+            display: inline-grid;
+            grid-auto-flow: row;
+            justify-items: center;
+            align-items: center;
+            column-gap: 0.55em;
+            row-gap: 0.35em;
+            padding: 0.15em 0.45em;
+            line-height: 1.25;
           }
 
-          .dl-det__grid {
-            text-align: left;
+          .dl-mat--det {
+            border-left: 1.5px solid var(--ink-700);
+            border-right: 1.5px solid var(--ink-700);
+          }
+
+          .dl-mat--cols3 {
+            grid-template-columns: repeat(3, auto);
+          }
+
+          .dl-mat__cell {
             white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+          }
+
+          .dl-mat__cell sub,
+          .dl-mat__cell sup {
+            font-size: 0.68em;
           }
 
           /* 被 y 取代的那一欄 */
           .dl-det__cell {
-            padding: 0 4px;
+            padding: 1px 5px;
             border-radius: 4px;
             font-weight: 700;
             background: var(--accent-soft);
@@ -847,7 +928,7 @@
                 <span class="step__num" style="width: 26px; height: 26px; font-size: 13px;">1</span>
                 <div class="step__body" style="font-size: 14.5px; line-height: 1.5;">
                   <strong class="step__title" style="font-size: 15px;">建立凡德蒙增廣矩陣</strong>
-                  以點座標次方項與分享值組成 <span class="math">[V \mid y]</span> 線性系統。
+                  以點座標次方項與分享值組成 <span class="math">[V | y]</span> 線性系統。
                 </div>
               </li>
               <li class="step" style="padding: 10px 14px; gap: 12px;">
@@ -954,8 +1035,17 @@
               <span class="math" style="font-size: 0.92em; line-height: 1.7;">
                 f(1) = a<sub>0</sub> &oplus; 1&middot;a<sub>1</sub> = 86<br />
                 f(2) = a<sub>0</sub> &oplus; 2&middot;a<sub>1</sub> = 33<br />
-                ⇒&nbsp; [ 1　1 │ 86 ]<br />
-                　&nbsp; [ 1　2 │ 33 ]
+                <span class="dl-agg-row">
+                  <span class="dl6-big">&rArr;</span>
+                  <span class="dl-mat dl-mat--brackets dl-mat--agg">
+                    <span class="dl-mat__cell">1</span>
+                    <span class="dl-mat__cell">1</span>
+                    <span class="dl-mat__cell dl-mat__cell--br">86</span>
+                    <span class="dl-mat__cell">1</span>
+                    <span class="dl-mat__cell">2</span>
+                    <span class="dl-mat__cell dl-mat__cell--br">33</span>
+                  </span>
+                </span>
               </span>
             </div>
 
@@ -982,10 +1072,17 @@
             <div class="formula rise">
               <span class="formula__label">消去後的階梯形（上三角）矩陣</span>
               <span class="math">
-                [ 1　1 │ 86 ]<br />
-                [ 0　3 │ 119 ]
+                <span class="dl-mat dl-mat--brackets dl-mat--agg">
+                  <span class="dl-mat__cell">1</span>
+                  <span class="dl-mat__cell">1</span>
+                  <span class="dl-mat__cell dl-mat__cell--br">86</span>
+                  <span class="dl-mat__cell">0</span>
+                  <span class="dl-mat__cell">3</span>
+                  <span class="dl-mat__cell dl-mat__cell--br">119</span>
+                </span>
               </span>
             </div>
+
 
             <p class="callout callout--quiet rise">
               在 <span class="math">GF(2<sup>8</sup>)</span> 中，加減法皆為逐位元 XOR（無進位、無借位）。
@@ -993,6 +1090,90 @@
             </p>
           </div>
         </div>
+
+        <!-- 這一頁自己的樣式：增廣矩陣與方括號（.dl-mat*）；顏色一律用 :root 的變數 -->
+        <style>
+          /* 矩陣／行列式本體：CSS Grid，欄位對齊、直線自動等高 */
+          .dl-mat {
+            display: inline-grid;
+            grid-auto-flow: row;
+            justify-items: center;
+            align-items: center;
+            column-gap: 0.55em;
+            row-gap: 0.35em;
+            padding: 0.15em 0.45em;
+            line-height: 1.25;
+          }
+
+          /* 矩陣：左右用 CSS 畫真實的方括號（┌ └ ┐ ┘ 形狀），絕對定位不佔 grid 欄位 */
+          .dl-mat--brackets {
+            position: relative;
+            padding: 0.18em 0.8em;
+          }
+
+          .dl-mat--brackets::before,
+          .dl-mat--brackets::after {
+            content: "";
+            position: absolute;
+            top: 0.18em;
+            bottom: 0.18em;
+            width: 0.34em;
+            border: 1.5px solid var(--ink-700);
+          }
+
+          .dl-mat--brackets::before {
+            left: 0.2em;
+            border-right: none;
+          }
+
+          .dl-mat--brackets::after {
+            right: 0.2em;
+            border-left: none;
+          }
+
+          /* 增廣矩陣：a₀ / a₁ | y 三欄，最後一欄左側畫分隔線 */
+          .dl-mat--agg {
+            grid-template-columns: auto auto auto;
+            row-gap: 0.5em;
+          }
+
+          .dl-mat__cell {
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+          }
+
+          .dl-mat__cell--br {
+            position: relative;
+            padding-left: 0.6em;
+            color: var(--brand-600);
+            font-weight: 700;
+          }
+
+          .dl-mat__cell--br::before {
+            content: "";
+            position: absolute;
+            left: 0.15em;
+            top: 0.05em;
+            bottom: 0.05em;
+            border-left: 1.5px solid var(--line-2);
+          }
+
+          /* 矩陣與右側方程式／箭頭並排 */
+          .dl-agg-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+          }
+
+          .dl-agg-eq {
+            line-height: 1.65;
+          }
+
+          .dl6-big {
+            font-size: 1.2em;
+            color: var(--ink-500);
+          }
+        </style>
       </section>
 
       <!-- 10 ─ 高斯消去法：反向代入求解 ================================ -->
@@ -1007,8 +1188,21 @@
             <div class="formula formula--accent rise" style="padding: 16px 24px;">
               <span class="formula__label">承接前頁消去後的階梯形矩陣</span>
               <span class="math" style="font-size: 24px; line-height: 1.65;">
-                [ 1　1 │ 86 ] &nbsp;&rArr;&nbsp; a<sub>0</sub> &oplus; a<sub>1</sub> = 86<br />
-                [ 0　3 │ 119 ] &rArr;&nbsp; 3 &times; a<sub>1</sub> = 119
+                <span class="dl-agg-row">
+                  <span class="dl-mat dl-mat--brackets dl-mat--agg">
+                    <span class="dl-mat__cell">1</span>
+                    <span class="dl-mat__cell">1</span>
+                    <span class="dl-mat__cell dl-mat__cell--br">86</span>
+                    <span class="dl-mat__cell">0</span>
+                    <span class="dl-mat__cell">3</span>
+                    <span class="dl-mat__cell dl-mat__cell--br">119</span>
+                  </span>
+                  <span class="dl-mat__cell">&rArr;</span>
+                  <span class="dl-agg-eq">
+                    a<sub>0</sub> &oplus; a<sub>1</sub> = 86<br />
+                    3 &times; a<sub>1</sub> = 119
+                  </span>
+                </span>
               </span>
             </div>
 
@@ -1050,6 +1244,90 @@
             </p>
           </div>
         </div>
+
+        <!-- 這一頁自己的樣式：增廣矩陣與方括號（.dl-mat*）；顏色一律用 :root 的變數 -->
+        <style>
+          /* 矩陣／行列式本體：CSS Grid，欄位對齊、直線自動等高 */
+          .dl-mat {
+            display: inline-grid;
+            grid-auto-flow: row;
+            justify-items: center;
+            align-items: center;
+            column-gap: 0.55em;
+            row-gap: 0.35em;
+            padding: 0.15em 0.45em;
+            line-height: 1.25;
+          }
+
+          /* 矩陣：左右用 CSS 畫真實的方括號（┌ └ ┐ ┘ 形狀），絕對定位不佔 grid 欄位 */
+          .dl-mat--brackets {
+            position: relative;
+            padding: 0.18em 0.8em;
+          }
+
+          .dl-mat--brackets::before,
+          .dl-mat--brackets::after {
+            content: "";
+            position: absolute;
+            top: 0.18em;
+            bottom: 0.18em;
+            width: 0.34em;
+            border: 1.5px solid var(--ink-700);
+          }
+
+          .dl-mat--brackets::before {
+            left: 0.2em;
+            border-right: none;
+          }
+
+          .dl-mat--brackets::after {
+            right: 0.2em;
+            border-left: none;
+          }
+
+          /* 增廣矩陣：a₀ / a₁ | y 三欄，最後一欄左側畫分隔線 */
+          .dl-mat--agg {
+            grid-template-columns: auto auto auto;
+            row-gap: 0.5em;
+          }
+
+          .dl-mat__cell {
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+          }
+
+          .dl-mat__cell--br {
+            position: relative;
+            padding-left: 0.6em;
+            color: var(--brand-600);
+            font-weight: 700;
+          }
+
+          .dl-mat__cell--br::before {
+            content: "";
+            position: absolute;
+            left: 0.15em;
+            top: 0.05em;
+            bottom: 0.05em;
+            border-left: 1.5px solid var(--line-2);
+          }
+
+          /* 矩陣與右側方程式／箭頭並排 */
+          .dl-agg-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+          }
+
+          .dl-agg-eq {
+            line-height: 1.65;
+          }
+
+          .dl6-big {
+            font-size: 1.2em;
+            color: var(--ink-500);
+          }
+        </style>
       </section>
 
       <!-- 11 ─ 高斯消去法：代回 Share 驗算與通式 ============================== -->
