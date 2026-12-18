@@ -230,7 +230,7 @@
 
         <div class="slide__body grid-2">
           <div class="stack">
-            <pre class="rise" style="background: var(--code-bg); padding: var(--sp-md); border-radius: var(--rad); font-family: var(--font-mono); font-size: 13px; line-height: 1.5; overflow-x: auto;"><code>export function lagrangeInterpolateAtZero(points, k) {
+            <pre class="rise" style="background: var(--code-bg); padding: var(--sp-md); border-radius: var(--rad); font-family: var(--font-mono); font-size: 14.5px; line-height: 1.5; overflow-x: auto;"><code>export function lagrangeInterpolateAtZero(points, k) {
   if (!points || points.length &lt; k) {
     throw new RangeError(`至少需要 ${k} 個點`);
   }
@@ -416,12 +416,12 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 20px;
+            font-size: 22px;
             line-height: 1.5;
           }
 
           .dl-det--hero {
-            font-size: 24px;
+            font-size: 26.5px;
           }
 
           .dl-det__label {
@@ -670,7 +670,7 @@
             background: var(--paper);
             box-shadow: inset 0 0 0 1px var(--line-2);
             font-family: var(--font-mono);
-            font-size: 11.5px;
+            font-size: 12.5px;
             letter-spacing: 0.06em;
             color: var(--ink-300);
           }
@@ -679,7 +679,7 @@
             display: flex;
             flex-direction: column;
             gap: 6px;
-            font-size: 22px;
+            font-size: 24px;
           }
 
           /* 三行共用的欄寬：y 運算子 | a₀ | + | a₁x | + | a₂x²，
@@ -730,14 +730,14 @@
 
           .dl__name {
             margin: 0;
-            font-size: 14px;
+            font-size: 15.5px;
             color: var(--ink-500);
           }
 
           .dl__hl {
             padding: 0 4px;
             border-radius: 4px;
-            font-weight: 700;
+            font-weight: 800;
           }
 
           .dl__hl--a0 {
@@ -760,7 +760,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 20px;
+            font-size: 22px;
             line-height: 1.6;
           }
 
@@ -805,7 +805,7 @@
           .dl-det__cell {
             padding: 1px 5px;
             border-radius: 4px;
-            font-weight: 700;
+            font-weight: 800;
             background: var(--accent-soft);
             color: #8a4a06;
           }
@@ -814,7 +814,7 @@
           .dl__result {
             margin: 0;
             padding: 14px 20px 14px 24px;
-            font-size: 18px;
+            font-size: 20px;
             line-height: 1.6;
           }
 
@@ -824,7 +824,7 @@
             justify-content: flex-end;
             gap: 12px;
             font-family: var(--font-mono);
-            font-size: 12px;
+            font-size: 13px;
             color: var(--ink-300);
           }
 
@@ -834,7 +834,7 @@
             border-radius: 999px;
             background: var(--brand-soft);
             font-family: var(--font-mono);
-            font-size: 12px;
+            font-size: 13px;
             color: var(--brand-600);
             cursor: pointer;
           }
@@ -969,29 +969,29 @@
 
             <ul class="steps rise" style="gap: 8px;">
               <li class="step" style="padding: 10px 14px; gap: 12px;">
-                <span class="step__num" style="width: 26px; height: 26px; font-size: 13px;">1</span>
-                <div class="step__body" style="font-size: 14.5px; line-height: 1.5;">
-                  <strong class="step__title" style="font-size: 15px;">建立凡德蒙增廣矩陣</strong>
+                <span class="step__num" style="width: 26px; height: 26px; font-size: 14.5px;">1</span>
+                <div class="step__body" style="font-size: 16px; line-height: 1.5;">
+                  <strong class="step__title" style="font-size: 16.5px;">建立凡德蒙增廣矩陣</strong>
                   以點座標次方項與分享值組成 <span class="math">[<i>V</i> | <i>y</i>]</span> 線性系統。
                 </div>
               </li>
               <li class="step" style="padding: 10px 14px; gap: 12px;">
-                <span class="step__num" style="width: 26px; height: 26px; font-size: 13px;">2</span>
-                <div class="step__body" style="font-size: 14.5px; line-height: 1.5;">
-                  <strong class="step__title" style="font-size: 15px;">前向消去化為階梯形</strong>
+                <span class="step__num" style="width: 26px; height: 26px; font-size: 14.5px;">2</span>
+                <div class="step__body" style="font-size: 16px; line-height: 1.5;">
+                  <strong class="step__title" style="font-size: 16.5px;">前向消去化為階梯形</strong>
                   在有限體以列運算（加減為 XOR、除法為乘法逆元）消為上三角矩陣。
                 </div>
               </li>
               <li class="step" style="padding: 10px 14px; gap: 12px;">
-                <span class="step__num" style="width: 26px; height: 26px; font-size: 13px;">3</span>
-                <div class="step__body" style="font-size: 14.5px; line-height: 1.5;">
-                  <strong class="step__title" style="font-size: 15px;">反向代入求得常數項 <i>a</i>₀</strong>
+                <span class="step__num" style="width: 26px; height: 26px; font-size: 14.5px;">3</span>
+                <div class="step__body" style="font-size: 16px; line-height: 1.5;">
+                  <strong class="step__title" style="font-size: 16.5px;">反向代入求得常數項 <i>a</i>₀</strong>
                   由下而上反向求解未知數，解得 <span class="math"><i>a</i><sub>0</sub></span> 即為原影像像素通道值。
                 </div>
               </li>
             </ul>
 
-            <p class="callout callout--quiet rise" style="padding: 10px 16px; margin: 0; font-size: 13.5px; line-height: 1.6;">
+            <p class="callout callout--quiet rise" style="padding: 10px 16px; margin: 0; font-size: 15px; line-height: 1.6;">
               <strong>方法比較</strong>：拉格朗日插值可直算常數項 <span class="math"><i>a</i><sub>0</sub></span>；高斯消去法為通用代數解法，可同時解出整條多項式所有係數。
             </p>
           </div>
@@ -1190,7 +1190,7 @@
             position: relative;
             padding-left: 0.6em;
             color: var(--brand-600);
-            font-weight: 700;
+            font-weight: 800;
           }
 
           .dl-mat__cell--br::before {
@@ -1231,7 +1231,7 @@
           <div class="stack">
             <div class="formula formula--accent rise" style="padding: 16px 24px;">
               <span class="formula__label">承接前頁消去後的階梯形矩陣</span>
-              <span class="math" style="font-size: 24px; line-height: 1.65;">
+              <span class="math" style="font-size: 26.5px; line-height: 1.65;">
                 <span class="dl-agg-row">
                   <span class="dl-mat dl-mat--brackets dl-mat--agg">
                     <span class="dl-mat__cell">1</span>
@@ -1252,13 +1252,13 @@
 
             <div class="card card--spot rise">
               <div class="chip chip--brand">步驟 1 · 由第 2 列解出 <i>a</i>₁</div>
-              <p class="card__text" style="margin-top: var(--sp-sm); font-size: 17.5px; line-height: 1.7;">
+              <p class="card__text" style="margin-top: var(--sp-sm); font-size: 19px; line-height: 1.7;">
                 兩邊同乘乘法反元素 <span class="math">3<sup>−1</sup></span>。在
                 <span class="math"><span class="op">GF</span>(2<sup>8</sup>)</span>（<code>0x11d</code>）下因
                 <span class="math">3 &times; 244 = 1</span>，故 <span class="math">3<sup>−1</sup> = 244</span>：
               </p>
               <div class="formula rise" style="margin-top: var(--sp-sm); padding: 14px 20px;">
-                <span class="math" style="font-size: 23px; line-height: 1.65;">
+                <span class="math" style="font-size: 25.5px; line-height: 1.65;">
                   <i>a</i><sub>1</sub> = 119 / 3 = 119 &times; 244<br />
                   = EXP[(LOG[119] &minus; LOG[3] + 255) % 255] = <strong>45</strong>
                 </span>
@@ -1269,12 +1269,12 @@
           <div class="stack">
             <div class="card rise">
               <div class="chip chip--dark">步驟 2 · 將 <i>a</i>₁ = 45 代回第 1 列求 <i>a</i>₀</div>
-              <p class="card__text" style="margin-top: var(--sp-sm); font-size: 17.5px; line-height: 1.7;">
+              <p class="card__text" style="margin-top: var(--sp-sm); font-size: 19px; line-height: 1.7;">
                 由第 1 列方程式 <span class="math"><i>a</i><sub>0</sub> &oplus; (1 &times; <i>a</i><sub>1</sub>) = 86</span>，
                 在有限體中移項等同 XOR：
               </p>
               <div class="formula rise" style="margin-top: var(--sp-sm); padding: 16px 22px;">
-                <span class="math" style="font-size: 24px; line-height: 1.75;">
+                <span class="math" style="font-size: 26.5px; line-height: 1.75;">
                   <i>a</i><sub>0</sub> = 86 &oplus; <i>a</i><sub>1</sub> = 86 &oplus; 45<br />
                   &nbsp;&nbsp;= (01010110)<sub>2</sub> &oplus; (00101101)<sub>2</sub><br />
                   &nbsp;&nbsp;= (01111011)<sub>2</sub> = <strong>123</strong>
@@ -1282,7 +1282,7 @@
               </div>
             </div>
 
-            <p class="callout callout--ok rise" style="font-size: 17px; line-height: 1.65;">
+            <p class="callout callout--ok rise" style="font-size: 18.5px; line-height: 1.65;">
               已一次解出整條多項式的全部係數：<br />
               <strong><i>f</i>(<i>x</i>) = 123 &oplus; 45<i>x</i></strong>（常數項秘密 <span class="math"><i>a</i><sub>0</sub> = 123</span>）
             </p>
@@ -1344,7 +1344,7 @@
             position: relative;
             padding-left: 0.6em;
             color: var(--brand-600);
-            font-weight: 700;
+            font-weight: 800;
           }
 
           .dl-mat__cell--br::before {
@@ -1403,7 +1403,7 @@
           </div>
 
           <div class="stack">
-            <p class="callout callout--ok rise" style="font-size: 17.5px; line-height: 1.75;">
+            <p class="callout callout--ok rise" style="font-size: 19px; line-height: 1.75;">
               <strong>驗算完全相符</strong>：<br />
               計算出的 <span class="math"><i>f</i>(1) = 86</span>、<span class="math"><i>f</i>(2) = 33</span>
               與收到的兩份 Share <span class="math">(1, 86)</span>、<span class="math">(2, 33)</span> 完全一致，
@@ -1412,7 +1412,7 @@
 
             <div class="card rise">
               <div class="chip chip--dark">推廣到一般 (<i>k</i>, <i>n</i>) 門檻</div>
-              <p class="card__text" style="margin-top: var(--sp-sm); font-size: 17px; line-height: 1.75;">
+              <p class="card__text" style="margin-top: var(--sp-sm); font-size: 18.5px; line-height: 1.75;">
                 當門檻 <span class="math"><i>k</i></span> 更大時，對下方第 <span class="math"><i>j</i></span> 列皆以倍率
                 <span class="math"><i>m</i> = <i>V</i><sub><i>j</i>,<i>i</i></sub> / <i>V</i><sub><i>i</i>,<i>i</i></sub></span> 執行列運算
                 <span class="math"><i>R</i><sub><i>j</i></sub> &larr; <i>R</i><sub><i>j</i></sub> &oplus; <i>mR</i><sub><i>i</i></sub></span> 消去，
@@ -1440,7 +1440,7 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
-            font-size: 21px;
+            font-size: 23px;
             line-height: 1.55;
             font-variant-numeric: tabular-nums;
           }
@@ -1477,7 +1477,7 @@
             background: var(--brand-soft);
             font-family: var(--font-sans);
             font-size: 0.6em;
-            font-weight: 700;
+            font-weight: 800;
             line-height: 1.5;
             vertical-align: 0.15em;
             color: var(--brand-600);
